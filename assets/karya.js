@@ -23,6 +23,17 @@ window.KARYA = {
     ["https://youtube.com/shorts/cauk8m5pcss", "ASCII Matrix Style"],
     ["https://youtube.com/shorts/rlc2XzjGap8", "Product Shot Style"],
     ["https://youtube.com/shorts/aBQD8PlXnZ8", "Paper Cut Style"],
+    ["https://youtube.com/shorts/sYEpRhH8M0Y", "Wayang Kulit Style"],
+    ["https://youtube.com/shorts/jV1AeyPoSgU", "Blueprint Style"],
+    ["https://youtube.com/shorts/Izo2r30g0Kk", "Pixel Art Style"],
+    ["https://youtube.com/shorts/BriHH8VsvHw", "Bauhaus Style"],
+    ["https://youtube.com/shorts/pDNnwLfl2Io", "Historical 3D Style"],
+    ["https://youtube.com/shorts/I89Z_G-Bqkw", "Chalkboard Style"],
+    ["https://youtube.com/shorts/qnlVCX03bRg", "Historical 3D Style"],
+    ["https://youtube.com/shorts/HCC1jghTK0Q", "Clay 3D Style"],
+    ["https://youtube.com/shorts/CpexFE7u4a4", "Historical 3D Style"],
+    // shortcut: cVC4hM72gWM masih "pribadi" di YouTube, aktifkan setelah publik
+    // ["https://youtube.com/shorts/cVC4hM72gWM", "Historical 3D Style"],
   ],
 };
 
