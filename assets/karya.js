@@ -32,8 +32,7 @@ window.KARYA = {
     ["https://youtube.com/shorts/qnlVCX03bRg", "Historical 3D Style"],
     ["https://youtube.com/shorts/HCC1jghTK0Q", "Clay 3D Style"],
     ["https://youtube.com/shorts/CpexFE7u4a4", "Historical 3D Style"],
-    // shortcut: cVC4hM72gWM masih "pribadi" di YouTube, aktifkan setelah publik
-    // ["https://youtube.com/shorts/cVC4hM72gWM", "Historical 3D Style"],
+    ["https://youtube.com/shorts/cVC4hM72gWM", "Historical 3D Style"],
   ],
 };
 
