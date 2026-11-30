@@ -98,5 +98,5 @@ window.PUB = {
   }
  ],
  "lessonCount": 17,
- "totalSeconds": 1763
+ "totalSeconds": 1867
 };
