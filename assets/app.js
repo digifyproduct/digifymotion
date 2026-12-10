@@ -103,7 +103,7 @@ function pBeranda() {
   const sty = styList().slice().sort(() => Math.random() - .5).slice(0, 3);
   return `
   <div class="hello"><div><h1 class="ph1">Selamat ${salam}, <span class="nm">${esc(u.name || 'kreator')}!</span></h1>
-    <p class="sub">${p === 0 ? 'Mulai dari video pertama, tonton berurutan ya.' : p === 100 ? 'Semua materi selesai. Saatnya bikin video sendiri!' : `Kamu sudah ${p}% jalan. Lanjut sedikit lagi.`}</p></div>
+    <p class="sub">${p === 0 ? 'Mulai dari video pertama, <span class="nw">tonton berurutan ya.</span>' : p === 100 ? 'Semua materi selesai. <span class="nw">Saatnya bikin video sendiri!</span>' : `Kamu sudah ${p}% jalan. <span class="nw">Lanjut sedikit lagi.</span>`}</p></div>
     <div class="hello-r"><span class="masc hello-m"></span><div class="ring" style="--p:${p}"><b>${p}%</b></div></div></div>
   <div class="dark cont">
     <a href="#/lesson/${n.id}" style="position:relative">${thumb(n)}</a>

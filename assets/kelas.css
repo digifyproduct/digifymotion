@@ -294,7 +294,9 @@ textarea.inp{min-height:84px;resize:vertical}
   .hello{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
   .hello>div:first-child{display:contents}
   .hello .ph1{grid-column:1;grid-row:1;font-size:clamp(26px,8.2vw,36px);white-space:nowrap}
-  .hello .ph1 .nm{display:block;white-space:normal}
+  .hello .ph1 .nm{display:block;white-space:normal;margin-top:6px}
+  .hello .ph1{line-height:1.05}
+  .hello .sub .nw{white-space:nowrap}
   .hello-r{grid-column:2;grid-row:1}
   .hello .sub{grid-column:1/-1;grid-row:2;font-size:15.5px;margin:8px 0 24px;text-wrap:pretty}
   .hello-m{width:44px}
