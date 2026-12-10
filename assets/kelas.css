@@ -264,8 +264,9 @@ textarea.inp{min-height:84px;resize:vertical}
 .login .btn{width:100%;justify-content:center;margin-top:22px}
 .note{background:var(--orsoft);color:#8a3a0c;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:16px}
 /* ---------- maskot ---------- */
-.hello-r{display:flex;align-items:flex-end;gap:6px}
-.hello-m{width:62px;animation:mbob 3s ease-in-out infinite;transform-origin:50% 100%}
+.hello-r{display:flex;align-items:center;gap:6px}
+.hello .sub{margin-bottom:0}.hello{margin-bottom:28px}
+.hello-m{width:92px;animation:mbob 3s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes mbob{0%,100%{transform:rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
 .login .card{text-align:left}
 .login-m{width:84px;display:block;margin:-80px 0 6px;animation:mbob 3s ease-in-out infinite;transform-origin:50% 100%}
@@ -302,7 +303,7 @@ textarea.inp{min-height:84px;resize:vertical}
 @media (max-width:600px){
   .mgrid,.own,.row2,.ciri{grid-template-columns:1fr}
   /* HP: "Selamat sore," satu baris, nama di bawahnya; maskot+progres sejajar judul; kalimat di bawah selebar layar */
-  .hello{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+  .hello{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin-bottom:0}
   .hello>div:first-child{display:contents}
   .hello .ph1{grid-column:1;grid-row:1;font-size:clamp(26px,8.2vw,36px);white-space:nowrap}
   .hello .ph1 .nm{display:block;white-space:normal;margin-top:6px}
@@ -310,7 +311,7 @@ textarea.inp{min-height:84px;resize:vertical}
   .hello .sub .nw{white-space:nowrap}
   .hello-r{grid-column:2;grid-row:1}
   .hello .sub{grid-column:1/-1;grid-row:2;font-size:15.5px;margin:8px 0 24px;text-wrap:pretty}
-  .hello-m{width:44px}
+  .hello-m{width:64px}
   .hello .ring{width:74px;height:74px}.hello .ring b{width:58px;height:58px;font-size:18px}
   .mod-h .chip{margin-left:0}
   .ex{grid-template-columns:1fr 1fr 1fr}

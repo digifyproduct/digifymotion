@@ -66,6 +66,17 @@
           <g class="m-waves" fill="none" stroke="#FFB27A" stroke-width="5" stroke-linecap="round"><path d="M238 92q12 20 0 40"/><path d="M252 82q18 30 0 60"/></g>`)}
         ${hand(168, 134)}`,
     },
+    // membawa papan klip berisi checklist (progres belajar)
+    clip: {
+      front: `
+        <g class="m-a m-tilt" style="transform-origin:190px 230px"><rect x="146" y="128" width="88" height="112" rx="10" fill="#FFF6EE" stroke="${OL}" stroke-width="5"/>
+          <rect x="172" y="118" width="36" height="20" rx="6" fill="#33200f" stroke="${OL}" stroke-width="4"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="m-ck m-ck1" d="M158 160l7 7 12-14" stroke="#2fa66a" stroke-width="6"/><path d="M186 160h34" stroke="#d9c2b0" stroke-width="6"/>
+            <path class="m-ck m-ck2" d="M158 188l7 7 12-14" stroke="#2fa66a" stroke-width="6"/><path d="M186 188h34" stroke="#d9c2b0" stroke-width="6"/>
+            <path class="m-ck m-ck3" d="M158 216l7 7 12-14" stroke="#F26A21" stroke-width="6"/><path d="M186 216h26" stroke="#d9c2b0" stroke-width="6"/></g></g>
+        ${hand(148, 214)}`,
+    },
     // melambai
     wave: {
       front: `
@@ -152,6 +163,8 @@
   .m-waves{animation:mWaves .9s ease-out infinite}@keyframes mWaves{from{opacity:1}to{opacity:0;transform:translateX(12px)}}
   .m-sign{animation:mSign 2.6s ease-in-out infinite}@keyframes mSign{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
   @media (prefers-reduced-motion:reduce){.m-sign{animation:none}}
+  .m-ck{stroke-dasharray:30;stroke-dashoffset:30;animation:mCk 3.6s ease-out infinite}.m-ck2{animation-delay:.5s}.m-ck3{animation-delay:1s}
+  @keyframes mCk{0%{stroke-dashoffset:30}15%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
   .m-wave{animation:mWave 1.4s ease-in-out infinite}@keyframes mWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-14deg)}}`;
   document.head.appendChild(css);
   window.Mascot = { svg, scan };

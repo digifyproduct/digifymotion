@@ -104,7 +104,7 @@ function pBeranda() {
   return `
   <div class="hello"><div><h1 class="ph1">Selamat ${salam}, <span class="nm">${esc(u.name || 'kreator')}!</span></h1>
     <p class="sub">${p === 0 ? 'Mulai dari video pertama, <span class="nw">tonton berurutan ya.</span>' : p === 100 ? 'Semua materi selesai. <span class="nw">Saatnya bikin video sendiri!</span>' : `Kamu sudah ${p}% jalan. <span class="nw">Lanjut sedikit lagi.</span>`}</p></div>
-    <div class="hello-r"><span class="masc hello-m"></span><div class="ring" style="--p:${p}"><b>${p}%</b></div></div></div>
+    <div class="hello-r"><span class="masc hello-m" data-act="clip"></span><div class="ring" style="--p:${p}"><b>${p}%</b></div></div></div>
   <div class="dark cont"><span class="cont-fx" aria-hidden="true"><i class="sp" style="left:8%;top:12%;--d:0s;--s:14px"></i><i class="sp" style="left:46%;top:8%;--d:1.3s;--s:10px"></i><i class="sp" style="left:88%;top:18%;--d:0.6s;--s:16px"></i><i class="sp" style="left:62%;top:44%;--d:2.1s;--s:9px"></i><i class="sp" style="left:94%;top:70%;--d:1.7s;--s:12px"></i><i class="sp" style="left:30%;top:88%;--d:0.9s;--s:10px"></i><i class="sp" style="left:74%;top:90%;--d:2.6s;--s:14px"></i><i class="sp" style="left:52%;top:22%;--d:3.2s;--s:8px"></i><i class="sh" style="left:70%;top:-6%;--d:0s"></i><i class="sh" style="left:30%;top:-10%;--d:2.4s"></i><i class="sh" style="left:96%;top:10%;--d:4.6s"></i></span>
     <a href="#/lesson/${n.id}" style="position:relative">${thumb(n)}</a>
     <div style="position:relative"><span class="k-lbl">${p === 100 ? 'Tonton lagi' : 'Lanjutkan belajar'}</span>
