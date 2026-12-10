@@ -77,7 +77,11 @@
 .sty-fan>:nth-child(2){left:49px;top:0;z-index:1;width:76px;border-color:var(--or)}
 .sty-fan>:nth-child(3){right:0;transform:rotate(10deg);animation:styF 3.2s ease-in-out infinite reverse}
 @keyframes styF{50%{translate:0 -6px}}
-@media (prefers-reduced-motion:reduce){.fav-art *,.sty-fan>*{animation:none!important}}
+/* Download Skill & Grup Komunitas di Beranda */
+.t-wide{min-height:0;padding-right:150px}.t-wide .go{margin-top:6px;padding-right:0}.t-wide .art{width:112px}
+.dl-art{bottom:16px!important;right:20px!important;width:92px!important}.dl-art svg{width:100%;overflow:visible}
+.dl-ar{animation:dlB 1.3s ease-in-out infinite}@keyframes dlB{0%,100%{transform:translateY(-4px)}50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.fav-art *,.sty-fan>*,.dl-ar{animation:none!important}}
 /* ---------- kelas ---------- */
 .mod{margin-bottom:46px}
 .mod-h{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -278,6 +282,7 @@ textarea.inp{min-height:84px;resize:vertical}
   .cont,.racik,.acc,.two{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
   .tool{padding-right:104px}.tool .go{margin-top:0;padding-right:0}.tool .art{width:88px}
+  .t-wide{padding-right:104px}.t-wide .art{width:88px}.dl-art{width:76px!important}
   .t-sty{padding-right:24px;padding-top:184px}
   .sty-fan{top:18px;left:50%;right:auto!important;transform:translateX(-50%)}
   .rout{position:relative;top:0}

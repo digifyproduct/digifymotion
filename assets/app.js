@@ -131,7 +131,15 @@ function pBeranda() {
       <h3>${favN ? favN + ' prompt tersimpan' : 'Belum ada favorit'}</h3><p>${favN ? 'Semua prompt yang kamu tandai bintang ada di satu tempat.' : 'Klik ☆ di prompt mana pun untuk menyimpannya.'}</p><span class="go">Buka favoritku →</span>
       <span class="art fav-art" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="fs1" d="M60 14l13 28 30 3-23 20 7 30-27-16-27 16 7-30-23-20 30-3z" fill="#F26A21" stroke="#D97A42" stroke-width="4" stroke-linejoin="round"/>
         <path class="fs2" d="M104 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFB27A"/><path class="fs3" d="M18 84l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFB27A"/></svg></span></a>
-  </div>`;
+  </div>
+  <h2 class="h2">Download Skill</h2>
+  <a class="card tool t-wide" href="#/download"><span class="chip chip-ok" style="align-self:flex-start">${ic('down')} Wajib dipasang</span>
+    <h3>Skill Digify Motion ${esc(S.versiSkill || '')}</h3><p>Cukup 1 zip yang dipasang ke Claude Code: brief, gaya, suara, animasi, sampai render MP4.</p><span class="go">Download skill →</span>
+    <span class="art dl-art" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="22" y="44" width="76" height="62" rx="10" fill="#24140b" stroke="#D97A42" stroke-width="4"/><path d="M22 60h76" stroke="#D97A42" stroke-width="4"/><path d="M52 44v62M68 44v62" stroke="#F26A21" stroke-width="3" stroke-dasharray="5 5"/>
+      <g class="dl-ar"><path d="M60 6v34" stroke="#F26A21" stroke-width="9" stroke-linecap="round"/><path d="M44 26l16 16 16-16" fill="none" stroke="#F26A21" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span></a>
+  <h2 class="h2">Grup Komunitas</h2>
+  <a class="dark card tool t-wide" href="#/komunitas"><span class="art"><span class="masc" data-act="wave"></span></span><span class="chip chip-or" style="align-self:flex-start;position:relative">Khusus member</span>
+    <h3 style="color:#fff;position:relative">Ngobrol bareng sesama kreator</h3><p style="position:relative">Tanya kalau mentok, pamer hasil video, dan dapat kabar update materi.</p><span class="go" style="position:relative">Gabung grup →</span></a>`;
 }
 
 function pKelas() {
