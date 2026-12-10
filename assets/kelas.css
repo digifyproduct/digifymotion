@@ -257,7 +257,15 @@ textarea.inp{min-height:84px;resize:vertical}
 }
 @media (max-width:600px){
   .mgrid,.own,.row2,.ciri{grid-template-columns:1fr}
-  .hello .ring{width:88px;height:88px}.hello .ring b{width:68px;height:68px;font-size:21px}
+  /* HP: "Selamat sore," satu baris, nama di bawahnya; maskot+progres sejajar judul; kalimat di bawah selebar layar */
+  .hello{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+  .hello>div:first-child{display:contents}
+  .hello .ph1{grid-column:1;grid-row:1;font-size:clamp(26px,8.2vw,36px);white-space:nowrap}
+  .hello .ph1 .nm{display:block;white-space:normal}
+  .hello-r{grid-column:2;grid-row:1}
+  .hello .sub{grid-column:1/-1;grid-row:2;font-size:15.5px;margin:12px 0 24px;text-wrap:pretty}
+  .hello-m{width:44px}
+  .hello .ring{width:74px;height:74px}.hello .ring b{width:58px;height:58px;font-size:18px}
   .mod-h .chip{margin-left:0}
   .ex{grid-template-columns:1fr 1fr 1fr}
 }

@@ -100,7 +100,7 @@ function pBeranda() {
   const day = Math.floor(Date.now() / 864e5), term = X.kamus[day % X.kamus.length];
   const favN = st.favs.length;
   return `
-  <div class="hello"><div><h1 class="ph1">Selamat ${salam}, ${esc(u.name || 'kreator')}!</h1>
+  <div class="hello"><div><h1 class="ph1">Selamat ${salam}, <span class="nm">${esc(u.name || 'kreator')}!</span></h1>
     <p class="sub">${p === 0 ? 'Mulai dari video pertama, tonton berurutan ya.' : p === 100 ? 'Semua materi selesai. Saatnya bikin video sendiri!' : `Kamu sudah ${p}% jalan. Lanjut sedikit lagi.`}</p></div>
     <div class="hello-r"><span class="masc hello-m"></span><div class="ring" style="--p:${p}"><b>${p}%</b></div></div></div>
   <div class="dark cont">
