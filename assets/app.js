@@ -430,21 +430,21 @@ function pDownload() {
 function pAkun() {
   const u = st.user;
   return `<h1 class="ph1">Akun</h1><p class="sub">Atur profil dan progres belajarmu.</p>
-  <div class="acc"><form class="card" data-form="profil"><h2 style="font-size:26px">Profil</h2>
+  <div class="acc"><form class="card ac" data-form="profil"><span class="ac-art ac-ava" aria-hidden="true"><span class="masc" data-m="head"></span><i class="ac-pen">✎</i></span><h2 style="font-size:26px">Profil</h2>
     <label for="nm">Nama panggilan</label><input class="inp" id="nm" name="name" value="${esc(u.name)}" required>
     <label for="em">Email</label><input class="inp" id="em" name="email" type="email" value="${esc(u.email)}" required ${REAL ? 'readonly style="opacity:.7"' : ''}>
     <button class="btn btn-ink" style="margin-top:20px">Simpan</button></form>
-  <div class="stack"><div class="dark card" style="padding:28px"><span class="chip chip-or" style="position:relative">Kelasmu</span>
+  <div class="stack"><div class="dark card ac ac-pad" style="padding:28px"><span class="ac-art b"><span class="masc" data-act="camera"></span></span><span class="chip chip-or" style="position:relative">Kelasmu</span>
       <h2 style="position:relative;font-family:var(--fd);font-weight:400;font-size:34px;text-transform:uppercase;color:#fff;margin:10px 0">${esc(S.namaKelas)}</h2>
       <p style="position:relative;margin:0;color:#cdb3a2">${LES.length} lesson, skill Digify Motion, Racik Prompt, ${X.prompts.length} prompt siap tempel, dan Kamus Motion. Akses selamanya, termasuk update materi.</p></div>
-    ${REAL ? `<form class="card" data-form="pass"><h3 style="font-size:20px">Buat / ubah password</h3>
+    ${REAL ? `<form class="card ac" data-form="pass"><span class="ac-art ac-lock" aria-hidden="true"><svg viewBox="0 0 80 80"><path class="lk-s" d="M26 38V26a14 14 0 0 1 28 0v12" fill="none" stroke="#D97A42" stroke-width="7" stroke-linecap="round"/><rect x="16" y="36" width="48" height="36" rx="9" fill="#F26A21"/><circle cx="40" cy="51" r="5" fill="#24140b"/><path d="M40 54v8" stroke="#24140b" stroke-width="4" stroke-linecap="round"/><g class="lk-d" fill="#FFB27A"><circle cx="26" cy="20" r="0"/></g></svg></span><h3 style="font-size:20px;padding-right:70px">Buat / ubah password</h3>
       <p style="color:var(--muted);margin:6px 0 0">Masuk lewat link email? Buat password di sini supaya berikutnya cukup masuk dengan email + password.</p>
       <label for="np1">Password baru</label><input class="inp" id="np1" name="pw1" type="password" minlength="8" autocomplete="new-password" required>
       <label for="np2">Ulangi password</label><input class="inp" id="np2" name="pw2" type="password" minlength="8" autocomplete="new-password" required>
       <button class="btn btn-ink btn-sm" style="margin-top:14px">Simpan password</button></form>` : ''}
-    <div class="card"><h3 style="font-size:20px">Progres belajar</h3><p style="color:var(--muted)">Mau mengulang dari awal? Tombol ini menghapus semua tanda selesai dan checklist di akunmu.</p>
+    <div class="card ac ac-pad"><span class="ac-art b ac-rs" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#FFE3CC"/><g class="rs-r"><path d="M58 40a18 18 0 1 1-6-13.4" fill="none" stroke="#F26A21" stroke-width="7" stroke-linecap="round"/><path d="M45 20l9 6.5-8 7" fill="none" stroke="#F26A21" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><h3 style="font-size:20px">Progres belajar</h3><p style="color:var(--muted)">Mau mengulang dari awal? Tombol ini menghapus semua tanda selesai dan checklist di akunmu.</p>
       <button class="btn btn-line btn-sm" data-act="reset">Reset progres belajar</button></div>
-    <div class="card"><h3 style="font-size:20px">Butuh bantuan?</h3><p style="color:var(--muted)">Mentok di satu langkah? Kirim DM ke Instagram @${esc(S.instagram)}, sertakan tangkapan layarnya.</p>
+    <div class="card ac ac-pad"><span class="ac-art b ac-chat" aria-hidden="true"><svg viewBox="0 0 90 80"><path d="M8 14a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H32l-14 12V50a10 10 0 0 1-10-10z" fill="#24140b"/><g fill="#F26A21"><circle class="cd1" cx="26" cy="27" r="5"/><circle class="cd2" cx="40" cy="27" r="5"/><circle class="cd3" cx="54" cy="27" r="5"/></g><path class="ch-h" d="M70 60c-6-5-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 14z" fill="#FF6B6B"/></svg></span><h3 style="font-size:20px">Butuh bantuan?</h3><p style="color:var(--muted)">Mentok di satu langkah? Kirim DM ke Instagram @${esc(S.instagram)}, sertakan tangkapan layarnya.</p>
       <a class="btn btn-line btn-sm" href="https://ig.me/m/${encodeURIComponent(S.instagram)}" target="_blank" rel="noopener">DM Instagram</a></div></div></div>`;
 }
 let loginMsg = null; // {type:'ok'|'err', text}
