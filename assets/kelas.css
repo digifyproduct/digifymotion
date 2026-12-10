@@ -139,7 +139,8 @@
 .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid var(--line);display:grid;place-items:center}
 .dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .dot .ico{width:14px;height:14px;stroke-width:3}
-.slist .btn{width:100%;justify-content:center;margin-top:14px}
+.slist .btn,.les-done>.btn{width:100%;justify-content:center;margin-top:14px}
+.les-done{margin:4px 0 0}.les-done>.btn{margin-top:16px}
 .btn-done{background:var(--ok);color:#fff}
 /* ---------- racik ---------- */
 .racik{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
@@ -348,10 +349,10 @@ textarea.inp{min-height:84px;resize:vertical}
 .after-done .btn:only-child{grid-column:1/-1}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* hover tombol Kembali/Lanjut: jangan ikut hover daftar lesson (krem pucat) */
-.slist .after-done a.btn-or,.slist .after-done a.btn-or:hover{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff}
-.slist .after-done a.btn-or:hover{filter:brightness(.93);box-shadow:0 10px 22px -8px rgba(242,106,33,.55)}
-.slist .after-done a.btn-line:hover{background:var(--orsoft);border-color:var(--or2);color:var(--text)}
-.slist .after-done a{align-items:center;padding:8px 14px;border-radius:999px;font-size:13.5px}
+.les-done .after-done a.btn-or,.les-done .after-done a.btn-or:hover,.slist .after-done a.btn-or,.slist .after-done a.btn-or:hover{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff}
+.les-done .after-done a.btn-or:hover,.slist .after-done a.btn-or:hover{filter:brightness(.93);box-shadow:0 10px 22px -8px rgba(242,106,33,.55)}
+.les-done .after-done a.btn-line:hover,.slist .after-done a.btn-line:hover{background:var(--orsoft);border-color:var(--or2);color:var(--text)}
+.les-done .after-done a,.slist .after-done a{align-items:center;padding:8px 14px;border-radius:999px;font-size:13.5px}
 
 /* beranda: kartu lanjutkan belajar tanpa ringkasan, rapi & simetris */
 .cont{grid-template-columns:1fr 1fr;gap:32px;padding:28px}

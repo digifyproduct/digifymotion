@@ -166,6 +166,11 @@ function pLesson(id) {
       : `${l.thumb ? `<img src="${l.thumb}" alt="">` : ''}<div class="soon">${ic('play')}<b>Video segera tayang</b><span>Sementara, baca ringkasan dan checklist di bawah.</span></div>`}</div>
     <h1>${l.id} · ${esc(l.title)}</h1>
     <span class="chip chip-ok">${promptLines.length ? 'tutorial + prompt' : 'tutorial'}${l.seconds ? ' · ' + fmt(l.seconds) : ''}</span>
+    <div class="les-done">
+    <button class="btn ${st.done[l.id] ? 'btn-done' : 'btn-line'}" data-act="done" data-id="${l.id}">${ic('check')}${st.done[l.id] ? 'Sudah selesai' : 'Tandai selesai'}</button>
+    ${!st.done[l.id] && next ? `<p style="margin:10px 4px 0;color:var(--muted);font-size:13.5px">Setelah ditandai, lanjut ke ${next.id}.</p>` : ''}
+    ${st.done[l.id] && (prev || next) ? `<div class="after-done">${prev ? `<a class="btn btn-line btn-sm" href="#/lesson/${prev.id}">${ic('left')}Kembali ${prev.id}</a>` : ''}${next ? `<a class="btn btn-or btn-sm" href="#/lesson/${next.id}">Lanjut ${next.id}${ic('right')}</a>` : ''}</div>` : ''}
+    </div>
     <div class="two">
       <div class="card sum"><h3>Ringkasan</h3><div class="sum-body"><ul>${l.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div><button class="sum-more" data-act="summore" hidden>Baca selengkapnya ${ic('chd')}</button></div>
       <div class="card"><h3>Sekarang coba kamu</h3>${l.checklist.map((c, k) => `<label class="chk"><input type="checkbox" data-act="chk" data-id="${l.id}" data-k="${k}" ${checks[k] ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('') || '<p class="sub">Tidak ada checklist.</p>'}</div>
@@ -174,9 +179,6 @@ function pLesson(id) {
   </div>
   <aside class="card slist"><h4>${m.label} · ${doneCount(m.lessons)}/${m.lessons.length} selesai</h4>
     ${m.lessons.map(x => `<a href="#/lesson/${x.id}" class="${x.id === l.id ? 'on' : ''}"><span class="dot ${st.done[x.id] ? 'ok' : ''}">${st.done[x.id] ? ic('check') : ''}</span>${x.id} ${esc(x.title)}</a>`).join('')}
-    <button class="btn ${st.done[l.id] ? 'btn-done' : 'btn-line'}" data-act="done" data-id="${l.id}">${ic('check')}${st.done[l.id] ? 'Sudah selesai' : 'Tandai selesai'}</button>
-    ${!st.done[l.id] && next ? `<p style="margin:10px 4px 0;color:var(--muted);font-size:13.5px">Setelah ditandai, lanjut ke ${next.id}.</p>` : ''}
-    ${st.done[l.id] && (prev || next) ? `<div class="after-done">${prev ? `<a class="btn btn-line btn-sm" href="#/lesson/${prev.id}">${ic('left')}Kembali ${prev.id}</a>` : ''}${next ? `<a class="btn btn-or btn-sm" href="#/lesson/${next.id}">Lanjut ${next.id}${ic('right')}</a>` : ''}</div>` : ''}
   </aside></div>`;
 }
 
