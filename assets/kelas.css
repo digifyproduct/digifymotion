@@ -89,6 +89,7 @@
 @keyframes styF{50%{translate:0 -6px}}
 /* Download Skill & Grup Komunitas di Beranda */
 .t-wide{min-height:0;padding-right:150px}.t-wide .go{margin-top:6px;padding-right:0}.t-wide .art{width:112px}
+@media (min-width:901px){.dl-l2{display:block}}
 .dl-art{bottom:16px!important;right:20px!important;width:92px!important}.dl-art svg{width:100%;overflow:visible}
 .dl-ar{animation:dlB 1.3s ease-in-out infinite}@keyframes dlB{0%,100%{transform:translateY(-4px)}50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.fav-art *,.sty-fan>*,.dl-ar{animation:none!important}}

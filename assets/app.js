@@ -134,7 +134,7 @@ function pBeranda() {
   </div>
   <h2 class="h2">Download Skill</h2>
   <a class="card tool t-wide" href="#/download"><span class="chip chip-ok" style="align-self:flex-start">${ic('down')} Wajib dipasang</span>
-    <h3>Skill Digify Motion ${esc(S.versiSkill || '')}</h3><p>Cukup 1 zip yang dipasang ke Claude Code: brief, gaya, suara, animasi, sampai render MP4.</p><span class="go">Download skill →</span>
+    <h3>Skill Digify Motion ${esc(S.versiSkill || '')}</h3><p>Cukup 1 zip yang dipasang ke Claude Code: <span class="dl-l2">brief, gaya, suara, animasi, sampai render MP4.</span></p><span class="go">Download skill →</span>
     <span class="art dl-art" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="22" y="44" width="76" height="62" rx="10" fill="#24140b" stroke="#D97A42" stroke-width="4"/><path d="M22 60h76" stroke="#D97A42" stroke-width="4"/><path d="M52 44v62M68 44v62" stroke="#F26A21" stroke-width="3" stroke-dasharray="5 5"/>
       <g class="dl-ar"><path d="M60 6v34" stroke="#F26A21" stroke-width="9" stroke-linecap="round"/><path d="M44 26l16 16 16-16" fill="none" stroke="#F26A21" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span></a>
   <h2 class="h2">Grup Komunitas</h2>
