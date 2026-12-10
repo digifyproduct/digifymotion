@@ -90,10 +90,22 @@
     return `<svg viewBox="${vb}" aria-hidden="true">${defs}${body}${head}${A ? A.front : ''}</svg>`;
   }
 
+  // maskot mengintip dari bawah sambil mengangkat papan berisi huruf/angka (ikon modul)
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  function sign(t) {
+    const id = 'mg' + (n++);
+    return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="${id}h" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#C9561C"/><stop offset="1" stop-color="#A2420F"/></radialGradient></defs>
+      <g class="m-head"><circle cx="100" cy="182" r="64" fill="url(#${id}h)" stroke="${OL}" stroke-opacity=".85" stroke-width="6"/>
+      <g class="m-eyes"><ellipse cx="78" cy="168" rx="14" ry="7" fill="#FFF6EE"/><ellipse cx="122" cy="168" rx="14" ry="7" fill="#FFF6EE"/></g></g>
+      <g class="m-a m-sign" style="transform-origin:100px 120px"><rect x="32" y="6" width="136" height="110" rx="16" fill="#FFF6EE" stroke="${OL}" stroke-width="6"/>
+      <text x="100" y="99" text-anchor="middle" font-family="Anton,Oswald,Impact,sans-serif" font-size="94" fill="#F26A21">${esc(t)}</text>
+      ${hand(34, 108)}${hand(166, 108)}</g></svg>`;
+  }
+
   const all = [];
   function mount(el) {
     if (el._m) return; el._m = 1;
-    el.innerHTML = svg(el.dataset.m || 'full', el.dataset.act);
+    el.innerHTML = el.dataset.act === 'sign' ? sign(el.dataset.t || '') : svg(el.dataset.m || 'full', el.dataset.act);
     if (el.dataset.act) el.classList.add('act-' + el.dataset.act);
     const eyes = el.querySelector('.m-eyes');
     all.push({ el, eyes });
@@ -107,6 +119,7 @@
     raf = 0;
     for (const { el, eyes } of all) {
       if (el.dataset.act === 'type') { eyes.style.transform = 'translate(0,7px)'; continue; } // menatap layar
+      if (el.dataset.act === 'sign') { eyes.style.transform = 'translate(0,-4px)'; continue; } // melirik papan
       const r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
       const cx = r.left + r.width * (el.dataset.act ? .37 : .5), cy = r.top + r.height * (el.dataset.m === 'head' ? .5 : .32);
       const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300);
@@ -137,6 +150,8 @@
   .m-q{animation:mQ 2.2s ease-in-out infinite}@keyframes mQ{50%{transform:translateY(-8px) rotate(6deg)}}
   .m-shout{animation:mShout 1.8s ease-in-out infinite}@keyframes mShout{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg) scale(1.04)}40%{transform:rotate(0)}}
   .m-waves{animation:mWaves .9s ease-out infinite}@keyframes mWaves{from{opacity:1}to{opacity:0;transform:translateX(12px)}}
+  .m-sign{animation:mSign 2.6s ease-in-out infinite}@keyframes mSign{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){.m-sign{animation:none}}
   .m-wave{animation:mWave 1.4s ease-in-out infinite}@keyframes mWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-14deg)}}`;
   document.head.appendChild(css);
   window.Mascot = { svg, scan };

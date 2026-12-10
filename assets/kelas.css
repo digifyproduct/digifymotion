@@ -62,6 +62,9 @@
 .mod-h{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .mod-h .tile{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-family:var(--fd);font-size:26px;background:var(--orsoft);color:var(--or)}
 .mod-h .tile.ok{background:var(--oksoft);color:var(--ok)}
+/* ikon modul belum selesai: maskot mengintip memegang papan nomor */
+.tile.sg{background:linear-gradient(160deg,#FFE3CC,#FFC9A1);overflow:hidden;align-items:end;padding:0}
+.tile.sg .masc{width:100%}
 .mod-h h2{font-size:23px}
 .mod-h .meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:14px;margin-top:4px}
 .mod-h .meta .bar{width:170px}
