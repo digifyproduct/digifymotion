@@ -58,6 +58,26 @@
 .tool.dark p{color:#cdb3a2}
 .tool .go{font-weight:800;color:var(--or)}
 .tool.dark .go{color:var(--or2)}
+/* gambar/animasi di pojok kanan bawah kartu Alat belajar */
+.tool{position:relative;overflow:hidden}
+.tool .go{margin-top:44px;padding-right:96px}
+.tool .art{position:absolute;right:10px;bottom:0;width:96px;line-height:0;pointer-events:none}
+.tool .art .masc{width:100%;margin-bottom:-14px}
+.tool .act-think .m-q circle{fill:#FFE3CC}
+.fav-art{bottom:18px!important;right:16px!important;width:80px!important}
+.fav-art svg{width:100%;overflow:visible}
+.fav-art .fs1{transform-box:fill-box;transform-origin:center;animation:favPop 2.4s ease-in-out infinite}
+.fav-art .fs2,.fav-art .fs3{transform-box:fill-box;transform-origin:center;animation:favTw 1.6s ease-in-out infinite}.fav-art .fs3{animation-delay:.8s}
+@keyframes favPop{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+@keyframes favTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.t-sty{grid-column:1/-1;padding-right:200px;min-height:0}.t-sty .go{margin-top:0;padding-right:0}
+.sty-fan{right:24px!important;bottom:auto!important;top:50%;width:170px!important;height:150px;transform:translateY(-50%)}
+.sty-fan>*{position:absolute;top:10px;width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 8px 20px rgba(60,25,5,.25);background:#1b0f08}
+.sty-fan>:nth-child(1){left:0;transform:rotate(-10deg);animation:styF 3.2s ease-in-out infinite}
+.sty-fan>:nth-child(2){left:49px;top:0;z-index:1;width:76px;border-color:var(--or)}
+.sty-fan>:nth-child(3){right:0;transform:rotate(10deg);animation:styF 3.2s ease-in-out infinite reverse}
+@keyframes styF{50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.fav-art *,.sty-fan>*{animation:none!important}}
 /* ---------- kelas ---------- */
 .mod{margin-bottom:46px}
 .mod-h{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -257,6 +277,9 @@ textarea.inp{min-height:84px;resize:vertical}
   .main{padding:26px 16px 70px}
   .cont,.racik,.acc,.two{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
+  .tool{padding-right:104px}.tool .go{margin-top:0;padding-right:0}.tool .art{width:88px}
+  .t-sty{padding-right:24px;padding-top:184px}
+  .sty-fan{top:18px;left:50%;right:auto!important;transform:translateX(-50%)}
   .rout{position:relative;top:0}
 }
 @media (max-width:600px){

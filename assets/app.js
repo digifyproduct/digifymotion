@@ -99,6 +99,8 @@ function pBeranda() {
   const p = pct(), n = nextLesson();
   const day = Math.floor(Date.now() / 864e5), term = X.kamus[day % X.kamus.length];
   const favN = st.favs.length;
+  // 3 style acak untuk kartu Referensi Style (tengah = klip bergerak)
+  const sty = styList().slice().sort(() => Math.random() - .5).slice(0, 3);
   return `
   <div class="hello"><div><h1 class="ph1">Selamat ${salam}, <span class="nm">${esc(u.name || 'kreator')}!</span></h1>
     <p class="sub">${p === 0 ? 'Mulai dari video pertama, tonton berurutan ya.' : p === 100 ? 'Semua materi selesai. Saatnya bikin video sendiri!' : `Kamu sudah ${p}% jalan. Lanjut sedikit lagi.`}</p></div>
@@ -118,12 +120,17 @@ function pBeranda() {
       <em>${d}/${m.lessons.length}</em></a>`; }).join('')}</div>
   <h2 class="h2">Alat belajar</h2>
   <div class="grid3">
-    <a class="dark card tool" href="#/racik"><span class="chip chip-or" style="align-self:flex-start;position:relative">Racik Prompt</span>
+    ${sty.length === 3 ? `<a class="card tool t-sty" href="#/gaya"><span class="chip chip-or" style="align-self:flex-start">${ic('palette')} Referensi Style</span>
+      <h3>${styList().length} style animasi siap pakai</h3><p>Lihat gerakannya, pilih yang cocok, salin promptnya.</p><span class="go">Lihat semua style →</span>
+      <span class="art sty-fan" aria-hidden="true"><img src="assets/style/${sty[0].id}.jpg" alt=""><video src="assets/style/${sty[1].id}.mp4" poster="assets/style/${sty[1].id}.jpg" muted autoplay loop playsinline preload="metadata"></video><img src="assets/style/${sty[2].id}.jpg" alt=""></span></a>` : ''}
+    <a class="dark card tool" href="#/racik"><span class="art"><span class="masc" data-act="type"></span></span><span class="chip chip-or" style="align-self:flex-start;position:relative">Racik Prompt</span>
       <h3 style="color:#fff;position:relative">Butuh prompt cepat?</h3><p style="position:relative">Pilih tahap, isi sedikit, prompt langsung jadi.</p><span class="go" style="position:relative">Racik sekarang →</span></a>
     <a class="card tool" href="#/kamus?q=${encodeURIComponent(term.n)}"><span class="chip chip-ink" style="align-self:flex-start">Istilah hari ini</span>
-      <h3>${esc(term.n)}</h3><p>${esc(term.a)}</p><span class="go">Buka Kamus Motion →</span></a>
+      <h3>${esc(term.n)}</h3><p>${esc(term.a)}</p><span class="go">Buka Kamus Motion →</span><span class="art"><span class="masc" data-act="think"></span></span></a>
     <a class="card tool" href="#/prompt?fav=1"><span class="chip chip-or" style="align-self:flex-start">${ic('star')} Prompt favorit</span>
-      <h3>${favN ? favN + ' prompt tersimpan' : 'Belum ada favorit'}</h3><p>${favN ? 'Semua prompt yang kamu tandai bintang ada di satu tempat.' : 'Klik ☆ di prompt mana pun untuk menyimpannya.'}</p><span class="go">Buka favoritku →</span></a>
+      <h3>${favN ? favN + ' prompt tersimpan' : 'Belum ada favorit'}</h3><p>${favN ? 'Semua prompt yang kamu tandai bintang ada di satu tempat.' : 'Klik ☆ di prompt mana pun untuk menyimpannya.'}</p><span class="go">Buka favoritku →</span>
+      <span class="art fav-art" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="fs1" d="M60 14l13 28 30 3-23 20 7 30-27-16-27 16 7-30-23-20 30-3z" fill="#F26A21" stroke="#D97A42" stroke-width="4" stroke-linejoin="round"/>
+        <path class="fs2" d="M104 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFB27A"/><path class="fs3" d="M18 84l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFB27A"/></svg></span></a>
   </div>`;
 }
 
