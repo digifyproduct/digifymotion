@@ -44,6 +44,10 @@
 .cont ul li{margin:6px 0}
 .cont .acts{display:flex;gap:12px;flex-wrap:wrap}
 .cont .btn-line{color:#fff}
+/* maskot memegang papan klapper di pojok kanan atas kartu Lanjutkan belajar */
+.cont-m{position:absolute;top:-8px;right:-6px;width:104px;animation:mbob 3s ease-in-out infinite;transform-origin:50% 100%}
+.cont .k-lbl,.cont h2{margin-right:96px}
+@media (prefers-reduced-motion:reduce){.cont-m{animation:none}}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .mcard{display:flex;gap:14px;align-items:center;text-decoration:none;padding:18px}
 .mcard .tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;font-family:var(--fd);font-size:22px;background:var(--orsoft);color:var(--or)}

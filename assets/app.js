@@ -107,7 +107,7 @@ function pBeranda() {
     <div class="hello-r"><span class="masc hello-m"></span><div class="ring" style="--p:${p}"><b>${p}%</b></div></div></div>
   <div class="dark cont">
     <a href="#/lesson/${n.id}" style="position:relative">${thumb(n)}</a>
-    <div style="position:relative"><span class="k-lbl">${p === 100 ? 'Tonton lagi' : 'Lanjutkan belajar'}</span>
+    <div style="position:relative"><span class="masc cont-m" data-act="clap" aria-hidden="true"></span><span class="k-lbl">${p === 100 ? 'Tonton lagi' : 'Lanjutkan belajar'}</span>
       <h2>${n.id} · ${esc(n.title)}</h2>
       <div class="m">${n.mod.label} · ${esc(n.mod.name)}${n.seconds ? ' · ' + fmt(n.seconds) : ''}</div>
       <div class="acts"><a class="btn btn-or" href="#/lesson/${n.id}">Buka lesson & checklist</a>
