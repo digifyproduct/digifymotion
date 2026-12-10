@@ -4,8 +4,11 @@ window.SITE = {
   harga: "Rp 149rb",            // GANTI: harga jual
   hargaCoret: "Rp 399rb",       // kosongkan "" kalau tidak pakai harga coret
   instagram: "digify.product",
-  // Tautan pembayaran (Lynk.id / Mayar / Midtrans Payment Link / Scalev). Sementara diarahkan ke DM.
-  linkBeli: "https://digify-product.myscalev.com/p/digify-motion-course",
+  // Checkout Lynk.id. Bila diisi, tombol bayar di halaman jual membuka link ini (Scalev di bawah tidak dipakai).
+  // Kosongkan "" untuk kembali ke checkout Scalev.
+  linkLynk: "https://lynk.id/digifyproduct/gpqj2eq76qev/checkout",
+  // Tautan pembayaran cadangan (dipakai bila checkout kustom tidak aktif).
+  linkBeli: "https://lynk.id/digifyproduct/gpqj2eq76qev/checkout",
   // Link Checkout Flow Scalev (form + metode pembayaran langsung). Ditanam di checkout.html.
   // Kosong = checkout.html memakai linkBeli (halaman produk).
   linkCheckout: "https://digify-product.myscalev.com/checkout-flow-baru",

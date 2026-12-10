@@ -10,6 +10,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 // ---------- Mode pratinjau desain (?demo): data contoh, tidak membuat pesanan ----------
 const DEMO = /[?&]demo\b/.test(location.search);
+// ---------- Lynk.id: halaman bayar di lynk.id (tidak bisa ditanam: frame-ancestors 'none') ----------
+if (S.linkLynk) {
+  $('lynk').hidden = false;
+  $('lynkGo').href = S.linkLynk + (S.linkLynk.includes('?') ? '&' : '?') + 'utm_source=digifymotion';
+  return;
+}
 // ---------- Cadangan: tanam Checkout Flow Scalev ----------
 if (!DEMO && (!S.scalevStoreId || !S.scalevStorefrontKey)) {
   const url = S.linkCheckout || S.linkBeli;

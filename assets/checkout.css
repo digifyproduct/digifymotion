@@ -73,3 +73,8 @@
 .co .frame{background:#fff;border-radius:18px;overflow:hidden}
 .co .frame iframe{display:block;width:100%;height:1500px;border:0}
 .co [hidden]{display:none!important}
+/* checkout Lynk.id */
+.co .lk{margin:0 0 14px}
+.co .lk a{color:var(--or2)}
+.co .lk-logo{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.co .lk-logo img{width:62px;height:30px;object-fit:contain;background:#fff;border-radius:8px;padding:4px 7px}
