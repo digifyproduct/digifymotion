@@ -79,7 +79,7 @@ const NAV = [
 function shell(route, html) {
   const act = route === 'lesson' ? 'kelas' : route;
   return `<div class="shell" id="shell">
-  <div class="top-m"><a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt="">DIGIFY</a>
+  <div class="top-m"><a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
     <button data-act="menu" aria-label="Menu">${ic('menu')}</button></div>
   <aside class="side">
     <a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
