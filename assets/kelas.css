@@ -156,6 +156,10 @@
 .dot .ico{width:14px;height:14px;stroke-width:3}
 .slist .btn,.les-done>.btn{width:100%;justify-content:center;margin-top:14px}
 .les-done{margin:4px 0 0}.les-done>.btn{margin-top:16px}
+/* desktop (2 kolom): tombol selesai di bawah daftar modul; ≤1180px tetap di atas Ringkasan */
+.les-side{margin-top:6px;padding-top:4px;border-top:1px solid var(--line,#f0e2d6)}
+.les>div>.les-done{display:none}
+@media (max-width:1180px){.les>div>.les-done{display:block}.les-side{display:none}}
 .btn-done{background:var(--ok);color:#fff}
 /* ---------- racik ---------- */
 .racik{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
