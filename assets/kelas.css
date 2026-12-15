@@ -416,3 +416,13 @@ textarea.inp{min-height:84px;resize:vertical}
 .ch-h{transform-box:fill-box;transform-origin:center;animation:chH 1.2s ease-in-out infinite}@keyframes chH{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
 @media (max-width:600px){.ac-pad{padding-right:100px!important}.ac-art.b{width:80px}.ac-rs,.ac-chat{width:68px!important}}
 @media (prefers-reduced-motion:reduce){.ac *,.ac-art{animation:none!important}}
+/* HP: menu tab di bawah layar (menggantikan tombol burger di atas) */
+.tab-m{display:none}
+@media (max-width:900px){
+  .tab-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--ink);border-top:1px solid #3a2414;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tab-m>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;background:none;border:0;color:#cdb8a8;font-family:inherit;font-weight:700;font-size:11.5px;text-decoration:none;cursor:pointer}
+  .tab-m svg{width:22px;height:22px}
+  .tab-m .on{color:var(--or2)}
+  .main{padding-bottom:110px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}

@@ -76,11 +76,12 @@ const NAV = [
   ['ALAT', [['racik', 'Racik Prompt', 'spark'], ['prompt', 'Perpustakaan Prompt', 'book'], ['gaya', 'Referensi Style', 'palette'], ['kamus', 'Kamus Motion', 'type']]],
   ['LAINNYA', [['komunitas', 'Grup Komunitas', 'users'], ['download', 'Download Skill', 'down'], ['akun', 'Akun', 'user']]],
 ];
+const TAB = [['beranda', 'Beranda', 'home'], ['kelas', 'Kelas', 'play'], ['racik', 'Racik', 'spark'], ['download', 'Download', 'down']];
 function shell(route, html) {
   const act = route === 'lesson' ? 'kelas' : route;
   return `<div class="shell" id="shell">
   <div class="top-m"><a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
-    <button data-act="menu" aria-label="Menu">${ic('menu')}</button></div>
+</div>
   <aside class="side">
     <a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
     ${NAV.map(([h, items]) => `<h6>${h}</h6><nav class="nav">${items.map(([r, n, i, b]) =>
@@ -89,7 +90,8 @@ function shell(route, html) {
     <button class="out" data-act="logout">${ic('out')}Keluar</button>
   </aside>
   <div class="scrim" data-act="menu"></div>
-  <main class="main">${html}</main></div>`;
+  <main class="main">${html}</main>
+  <nav class="tab-m">${TAB.map(([r, n, i]) => `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}<span>${n}</span></a>`).join('')}<button data-act="menu">${ic('menu')}<span>Menu</span></button></nav></div>`;
 }
 
 /* ---------- halaman ---------- */
