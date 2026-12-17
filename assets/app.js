@@ -287,7 +287,14 @@ function pPrompt() {
 }
 
 /* ---------- referensi style ---------- */
-const G = { id: null, rev: 0 };
+const G = { id: null, rev: 0, k: 'Semua' };
+const KATS = ['3D', 'Game', 'Ilustrasi & Lukis', 'Kertas & Kerajinan', 'Explainer & Peta', 'Poster & Desain', 'Nusantara', 'Retro & Digital'];
+function styFilter() { // saring galeri per kategori + kata kunci tanpa render ulang (klip tetap jalan)
+  const q = (document.getElementById('styQ') || {}).value?.trim().toLowerCase() || ''; let n = 0;
+  document.querySelectorAll('#sGal .sv').forEach(b => { const ok = (G.k === 'Semua' || b.dataset.k === G.k) && (!q || b.dataset.n.includes(q)); b.hidden = !ok; if (ok) n++; });
+  const none = document.getElementById('styNone'); if (none) none.hidden = n > 0;
+  const c = document.getElementById('styN'); if (c) c.textContent = n + ' style';
+}
 const SELF = { id: 'sendiri', nama: 'Style sendiri', ciri: '[tulis ciri style-mu: medium, warna, tekstur, garis]', contoh: '[adegan yang kamu mau]', gerak: '[gerak utama subjek dan lingkungannya]' };
 const styList = () => X.style || [];
 const styOf = id => styList().find(x => x.id === id) || (id === 'sendiri' ? SELF : styList()[0]) || SELF;
@@ -295,8 +302,7 @@ const styP1 = g => `pakai skill digify-motion. buat 1 gambar diam 9:16, belum pe
 const styP2 = g => `sudah cocok. sekarang animasikan jadi 6 detik yang loop mulus. tampilannya jangan diubah.\ngerak: ${g.gerak}.\nsemua elemen hidup: subjek bergerak jelas, sisanya gerak kecil (angin, air, cahaya). kamera pelan mendekat, semua gerak halus tanpa loncat.`;
 function styPanel() {
   const g = styOf(G.id), fx = X.styleFix || [], f = fx[G.rev] || fx[0];
-  return `<div class="k-lbl" style="margin:0 0 10px">Pilih style</div>
-    <div class="pills spills">${[...styList(), SELF].map(x => `<button class="pill ${x.id === g.id ? 'on' : ''}" data-act="sty" data-v="${x.id}">${esc(x.nama)}</button>`).join('')}</div>
+  return `<div class="k-lbl" style="margin:0 0 2px">Prompt untuk style</div><h2 class="sp-name">${esc(g.nama)}</h2>
     <div class="step-h"><b>1</b><h3>Buat gambarnya</h3></div>
     <p style="color:var(--muted);margin:0 0 12px">Mulai chat baru di Claude Code, kirim ini. Ganti adegannya dengan topikmu.</p>
     <pre class="pblock lite">${esc(styP1(g))}</pre><div class="prow">${copyBtn(styP1(g), 'Salin prompt 1')}${favBtn(styP1(g), 'Favorit')}</div>
@@ -318,8 +324,11 @@ function pGaya() {
   ];
   return `<h1 class="ph1">Referensi Style</h1>
   <p class="sub">${L.length} style siap pakai, akan terus bertambah. Lihat gerakannya, pilih yang cocok, lalu salin promptnya.</p>
-  ${L.length > 8 ? `<div class="search sty-q">${ic('search')}<input class="inp" id="styQ" placeholder="Cari style… (misal: anime, peta, tinta)" autocomplete="off"></div>` : ''}
-  <div class="sgal" id="sGal">${L.map((x, k) => `<button class="sv ${x.id === g.id ? 'on' : ''}" data-act="sty" data-v="${x.id}" data-n="${esc((x.nama + ' ' + x.ciri).toLowerCase())}">
+  <div class="sty-cats">${['Semua', ...KATS, ...new Set(L.map(x => x.k).filter(k => k && !KATS.includes(k)))].map(k => [k, k === 'Semua' ? L.length : L.filter(x => x.k === k).length]).filter(c => c[1])
+    .map(([k, n]) => `<button class="pill ${G.k === k ? 'on' : ''}" data-act="styk" data-v="${esc(k)}">${esc(k)}<small>${n}</small></button>`).join('')}
+    <button class="pill sty-self ${g.id === 'sendiri' ? 'on' : ''}" data-act="sty" data-v="sendiri">✎ Style sendiri</button></div>
+  <div class="search sty-q">${ic('search')}<input class="inp" id="styQ" placeholder="Cari nama atau ciri style, misal: kertas, game, tinta" autocomplete="off"><span class="sty-n" id="styN">${L.length} style</span></div>
+  <div class="sgal" id="sGal">${L.map((x, k) => `<button class="sv ${x.id === g.id ? 'on' : ''}" data-act="sty" data-v="${x.id}" data-k="${esc(x.k || '')}" data-n="${esc((x.nama + ' ' + (x.k || '') + ' ' + x.ciri).toLowerCase())}">
     <video muted loop playsinline preload="none" poster="assets/style/${x.id}.jpg" data-src="assets/style/${x.id}.mp4"></video>
     <span class="no">${String(k + 1).padStart(2, '0')}</span><b>${esc(x.nama)}</b></button>`).join('')}</div>
   <p class="empty" id="styNone" hidden>Belum ada style dengan kata itu.</p>
@@ -337,10 +346,12 @@ function wireStyle() {
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
   }), { rootMargin: '120px' });
   vids.forEach(v => styIO.observe(v));
+  styFilter();
 }
 function styPick(id, scroll) {
   G.id = id; G.rev = 0;
   document.querySelectorAll('#sGal .sv').forEach(b => b.classList.toggle('on', b.dataset.v === id));
+  document.querySelector('.sty-self')?.classList.toggle('on', id === 'sendiri');
   const p = document.getElementById('sPrompt'); if (!p) return;
   p.innerHTML = styPanel();
   if (scroll) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -574,7 +585,8 @@ document.addEventListener('click', e => {
   if (a === 'libt') { LIB.t = v; return rerender(); }
   if (a === 'gaya') { G.id = v; G.rev = 0; return rerender(); }
   if (a === 'summore') { const c = b.closest('.sum'), open = c.classList.toggle('open'); b.innerHTML = (open ? 'Tutup ' : 'Baca selengkapnya ') + ic(open ? 'chu' : 'chd'); return; }
-  if (a === 'sty') return styPick(v, b.classList.contains('sv'));
+  if (a === 'sty') return styPick(v, b.classList.contains('sv') || v === 'sendiri');
+  if (a === 'styk') { G.k = v; document.querySelectorAll('.sty-cats [data-act=styk]').forEach(x => x.classList.toggle('on', x.dataset.v === v)); return styFilter(); }
   if (a === 'rev') { G.rev = +v; const p = document.getElementById('sPrompt'); if (p) { p.innerHTML = styPanel(); return; } return rerender(); }
   if (a === 'kk') { K.k = v; return rerender(); }
 });
@@ -587,11 +599,7 @@ let qTimer;
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.r && t.type !== 'checkbox') R[t.dataset.r] = t.value;
-  if (t.id === 'styQ') {   // saring galeri style tanpa render ulang (klip tetap jalan)
-    const q = t.value.trim().toLowerCase(); let n = 0;
-    document.querySelectorAll('#sGal .sv').forEach(b => { const ok = !q || b.dataset.n.includes(q); b.hidden = !ok; if (ok) n++; });
-    document.getElementById('styNone').hidden = n > 0;
-  }
+  if (t.id === 'styQ') styFilter();
   if (t.id === 'libq' || t.id === 'kq') {
     (t.id === 'libq' ? LIB : K).q = t.value;
     clearTimeout(qTimer);

@@ -326,7 +326,17 @@ textarea.inp{min-height:84px;resize:vertical}
 }
 
 /* ---------- referensi style ---------- */
-.sty-q{max-width:420px}
+.sty-cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.sty-cats .pill{padding:7px 14px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.sty-cats small{font-size:11.5px;font-weight:800;background:var(--orsoft);color:#a8410a;border-radius:999px;padding:1px 7px}
+.sty-cats .pill.on small{background:rgba(255,255,255,.18);color:#fff}
+.sty-self{border-style:dashed;border-color:var(--or2);color:#a8410a}
+.sty-self.on{background:var(--or);border-color:var(--or);color:#fff}
+.sty-q input{height:54px;border-radius:999px;font-size:16px;padding-right:96px;border-width:2px;box-shadow:0 10px 24px -18px rgba(60,25,5,.45)}
+.sty-q .ico{left:20px;width:20px;height:20px}.sty-q input{padding-left:52px}
+.sty-n{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:var(--muted);pointer-events:none}
+.sp-name{font-family:var(--fd);font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase;margin:0 0 8px}
+@media (max-width:700px){.sty-cats{flex-wrap:nowrap;overflow-x:auto;margin:4px -16px 12px;padding:0 16px 4px;scrollbar-width:none}.sty-cats::-webkit-scrollbar{display:none}.sty-cats .pill{flex:none}}
 .sgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:6px 0 26px}
 .sv{position:relative;display:block;padding:0;border:3px solid transparent;border-radius:16px;overflow:hidden;background:#120904;aspect-ratio:9/16;cursor:pointer;transition:border-color .2s,transform .2s;text-align:left}
 .sv:hover{transform:translateY(-3px)}
