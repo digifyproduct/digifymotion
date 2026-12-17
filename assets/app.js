@@ -482,7 +482,7 @@ function pMasuk() {
   if (loginView === 'lupa') return shell(`<form data-form="lupa"><h1>Lupa password</h1><p style="color:var(--muted);margin:6px 0 0">Kami kirim link untuk membuat password baru.</p>
     ${emailIn}<button class="btn btn-or" id="lbtn">Kirim link reset</button>${note(m)}
     <p style="margin:14px 0 0">${link('masuk', '← Kembali ke Masuk')}</p></form>`);
-  if (loginView === 'link') return shell(`<form data-form="link"><h1>Masuk tanpa password</h1><p style="color:var(--muted);margin:6px 0 0">Kami kirim kode dan link masuk ke email pembelianmu. Kode bisa diketik di perangkat mana pun.</p>
+  if (loginView === 'link') return shell(`<form data-form="link"><h1>Masuk tanpa password</h1><p style="color:var(--muted);margin:6px 0 0">Kami kirim kode dan link masuk ke email pembelianmu. Pastikan emailmu benar dan sudah terdaftar menjadi member di kelas.</p>
     ${emailIn}<button class="btn btn-or" id="lbtn">${pendingEmail ? 'Kirim ulang email' : 'Kirim kode & link masuk'}</button>${note(m)}</form>
     ${pendingEmail && S.loginKode ? `<form data-form="kode" style="margin-top:16px;border-top:2px dashed var(--line);padding-top:14px">
       <label for="lkode" style="margin-top:0">Kode dari email</label>
