@@ -45,6 +45,7 @@ const I = {
   left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/>',
 };
 const ic = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24">${I[n]}</svg>`;
@@ -74,10 +75,16 @@ const thumb = (l, cls = '') => `<div class="thumb ${cls}">${l.thumb ? `<img load
 const NAV = [
   ['BELAJAR', [['beranda', 'Beranda', 'home'], ['kelas', 'Kelas', 'play']]],
   ['ALAT', [['racik', 'Racik Prompt', 'spark'], ['prompt', 'Perpustakaan Prompt', 'book'], ['gaya', 'Referensi Style', 'palette'], ['kamus', 'Kamus Motion', 'type']]],
-  ['LAINNYA', [['komunitas', 'Grup Komunitas', 'users'], ['download', 'Download Skill', 'down'], ['akun', 'Akun', 'user']]],
+  ['LAINNYA', [['update', 'Log Update', 'bell'], ['komunitas', 'Grup Komunitas', 'users'], ['download', 'Download Skill', 'down'], ['akun', 'Akun', 'user']]],
 ];
 const TAB = [['beranda', 'Beranda', 'home'], ['kelas', 'Kelas', 'play'], ['racik', 'Racik', 'spark'], ['download', 'Download', 'down']];
+/* ---------- log update: belum dibaca = id > id terakhir yang dibuka (localStorage) ---------- */
+const UPD = () => (X && X.updates) || [];
+const seenUpd = () => { try { return localStorage.getItem('dmc-seen-update') || ''; } catch (e) { return ''; } };
+const unread = () => UPD().filter(u => u.id > seenUpd());
+const markSeen = () => { const top = UPD()[0]; if (top) try { localStorage.setItem('dmc-seen-update', top.id); } catch (e) {} };
 function shell(route, html) {
+  const un = unread().length;
   const act = route === 'lesson' ? 'kelas' : route;
   return `<div class="shell" id="shell">
   <div class="top-m"><a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
@@ -85,13 +92,13 @@ function shell(route, html) {
   <aside class="side">
     <a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
     ${NAV.map(([h, items]) => `<h6>${h}</h6><nav class="nav">${items.map(([r, n, i, b]) =>
-      `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}${n}${b ? `<span class="beta">${b}</span>` : ''}</a>`).join('')}</nav>`).join('')}
+      `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}${n}${b ? `<span class="beta">${b}</span>` : ''}${r === 'update' && un ? `<span class="beta nb">${un} baru</span>` : ''}</a>`).join('')}</nav>`).join('')}
     <div class="mine"><small>KELASMU</small><b>${esc(S.namaKelas)}</b><span>Akses selamanya</span></div>
     <button class="out" data-act="logout">${ic('out')}Keluar</button>
   </aside>
   <div class="scrim" data-act="menu"></div>
   <main class="main">${html}</main>
-  <nav class="tab-m">${TAB.map(([r, n, i]) => `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}<span>${n}</span></a>`).join('')}<button data-act="menu">${ic('menu')}<span>Menu</span></button></nav></div>`;
+  <nav class="tab-m">${TAB.map(([r, n, i]) => `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}<span>${n}</span></a>`).join('')}<button data-act="menu">${ic('menu')}<span>Menu</span>${un ? '<i class="tab-dot" aria-label="ada update baru"></i>' : ''}</button></nav></div>`;
 }
 
 /* ---------- halaman ---------- */
@@ -107,6 +114,8 @@ function pBeranda() {
   <div class="hello"><div><h1 class="ph1">Selamat ${salam}, <span class="nm">${esc(u.name || 'kreator')}!</span></h1>
     <p class="sub">${p === 0 ? 'Mulai dari video pertama, <span class="nw">tonton berurutan ya.</span>' : p === 100 ? 'Semua materi selesai. <span class="nw">Saatnya bikin video sendiri!</span>' : `Kamu sudah ${p}% jalan. <span class="nw">Lanjut sedikit lagi.</span>`}</p></div>
     <div class="hello-r"><span class="masc hello-m" data-act="clip"></span><div class="ring" style="--p:${p}"><b>${p}%</b></div></div></div>
+  ${(() => { const nu = unread(); return nu.length ? `<div class="upd-new"><span class="upd-bell">${ic('bell')}</span><div><b>Baru: ${esc(nu[0].title)}</b>${nu.length > 1 ? `<small>+${nu.length - 1} update lain</small>` : ''}</div>
+    <a class="btn btn-or btn-sm" href="#/update">Lihat</a><button class="upd-x" data-act="updseen" aria-label="Tutup">×</button></div>` : ''; })()}
   <div class="dark cont"><span class="cont-fx" aria-hidden="true"><i class="sp" style="left:8%;top:12%;--d:0s;--s:14px"></i><i class="sp" style="left:46%;top:8%;--d:1.3s;--s:10px"></i><i class="sp" style="left:88%;top:18%;--d:0.6s;--s:16px"></i><i class="sp" style="left:62%;top:44%;--d:2.1s;--s:9px"></i><i class="sp" style="left:94%;top:70%;--d:1.7s;--s:12px"></i><i class="sp" style="left:30%;top:88%;--d:0.9s;--s:10px"></i><i class="sp" style="left:74%;top:90%;--d:2.6s;--s:14px"></i><i class="sp" style="left:52%;top:22%;--d:3.2s;--s:8px"></i><i class="sh" style="left:70%;top:-6%;--d:0s"></i><i class="sh" style="left:30%;top:-10%;--d:2.4s"></i><i class="sh" style="left:96%;top:10%;--d:4.6s"></i></span>
     <a href="#/lesson/${n.id}" style="position:relative">${thumb(n)}</a>
     <div style="position:relative"><span class="k-lbl">${p === 100 ? 'Tonton lagi' : 'Lanjutkan belajar'}</span>
@@ -384,6 +393,20 @@ function pKamus() {
     <h3>${esc(t.n)} <small>${esc(t.k)}</small></h3><p>${esc(t.a)}</p><code><b>di prompt:</b> ${esc(t.p)}</code></div></div>`).join('') : '<p class="empty">Istilah tidak ditemukan.</p>'}</div>`;
 }
 
+/* ---------- log update ---------- */
+let updNew = [];
+function pUpdate() {
+  const list = UPD();
+  return `<div class="upd-head"><div><h1 class="ph1">Log Update</h1><p class="sub">Semua pembaruan kelas, terbaru di atas. Gratis untuk semua member.</p></div><span class="masc upd-m" data-act="mega"></span></div>
+  ${list.length ? `<div class="tl">${list.map((u, k) => { const l = u.lesson && byId(u.lesson);
+    return `<div class="tl-i${k === 0 ? ' top' : ''}"><div class="tl-d"><b>${esc(u.date)}</b><span class="tl-tag">${esc(u.tag)}</span></div><i class="tl-dot"></i>
+    <div class="card tl-c">${l ? `<a class="tl-th" href="#/lesson/${l.id}">${thumb(l)}</a>` : ''}<div>
+      <h3>${esc(u.title)}${k === 0 ? ' <span class="chip chip-ok">Terbaru</span>' : ''}${updNew.includes(u.id) ? ' <span class="chip chip-or">Baru</span>' : ''}</h3>
+      <ul>${(u.items || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="acts">${(u.links || []).map(([t, h], j) => `<a class="btn ${j ? 'btn-line' : 'btn-or'} btn-sm" href="${esc(h)}">${esc(t)}</a>`).join('')}</div></div></div></div>`; }).join('')}</div>`
+    : '<p class="empty">Belum ada update.</p>'}`;
+}
+
 /* ---------- download & akun ---------- */
 function pKomunitas() {
   const ok = !!S.linkKomunitas;
@@ -516,10 +539,11 @@ function render(keepScroll) {
   if (r === 'masuk') { location.replace('#/beranda'); return; }
   if (!keepScroll && r === 'prompt' && params.get('fav')) LIB.fav = true;
   if (!keepScroll && r === 'kamus' && params.get('q')) { K.q = params.get('q'); K.k = 'Semua'; }
-  const pages = { beranda: pBeranda, kelas: pKelas, lesson: () => pLesson(id), racik: pRacik, prompt: pPrompt, gaya: pGaya, kamus: pKamus, download: pDownload, komunitas: pKomunitas, akun: pAkun };
+  const pages = { beranda: pBeranda, kelas: pKelas, lesson: () => pLesson(id), racik: pRacik, prompt: pPrompt, gaya: pGaya, kamus: pKamus, download: pDownload, komunitas: pKomunitas, akun: pAkun, update: pUpdate };
+  if (r === 'update' && !keepScroll) { updNew = unread().map(u => u.id); markSeen(); }
   const y = window.scrollY;
   app.innerHTML = shell(r, (pages[r] || pBeranda)());
-  const titles = { beranda: 'Beranda', kelas: 'Kelas', lesson: id ? 'Lesson ' + id : 'Lesson', racik: 'Racik Prompt', prompt: 'Perpustakaan Prompt', gaya: 'Referensi Style', kamus: 'Kamus Motion', download: 'Download Skill', komunitas: 'Grup Komunitas', akun: 'Akun' };
+  const titles = { beranda: 'Beranda', kelas: 'Kelas', lesson: id ? 'Lesson ' + id : 'Lesson', racik: 'Racik Prompt', prompt: 'Perpustakaan Prompt', gaya: 'Referensi Style', kamus: 'Kamus Motion', download: 'Download Skill', komunitas: 'Grup Komunitas', update: 'Log Update', akun: 'Akun' };
   document.title = (titles[r] || 'Beranda') + ' · ' + S.namaKelas;
   if (keepScroll) window.scrollTo(0, y);
     else if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
@@ -538,6 +562,7 @@ document.addEventListener('click', e => {
   if (a === 'copy') return copy(T[+b.dataset.t]);
   if (a === 'fav') { const s = T[+b.dataset.t], i = st.favs.indexOf(s); i < 0 ? st.favs.push(s) : st.favs.splice(i, 1); save(); toast(i < 0 ? 'Disimpan ke favorit ★' : 'Dihapus dari favorit'); return rerender(); }
   if (a === 'done') { const id = b.dataset.id; st.done[id] = !st.done[id]; if (!st.done[id]) delete st.done[id]; save(); toast(st.done[id] ? 'Mantap, lesson selesai ✓' : 'Tanda selesai dihapus', st.done[id]); return rerender(); }
+  if (a === 'updseen') { markSeen(); return rerender(); }
   if (a === 'menu') return document.getElementById('shell').classList.toggle('open');
   if (a === 'unduh') return unduh(b);
   if (a === 'logout') { logout(); return; }
