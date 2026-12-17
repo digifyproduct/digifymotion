@@ -455,7 +455,7 @@ function pAkun() {
 }
 let loginMsg = null; // {type:'ok'|'err', text}
 let pendingEmail = '';
-let loginView = 'masuk'; // masuk | daftar | lupa | link | reset
+let loginView = 'link'; // masuk | daftar | lupa | link | reset
 const note = m => m ? `<div class="note" style="${m.type === 'ok' ? 'background:var(--oksoft);color:#1d6e45' : ''}">${m.text}</div>` : '';
 const tabBtn = (v, label) => `<button type="button" class="pill ${loginView === v ? 'on' : ''}" data-act="lv" data-v="${v}" style="flex:1">${label}</button>`;
 function pMasuk() {
@@ -488,7 +488,7 @@ function pMasuk() {
       <label for="lkode" style="margin-top:0">Kode dari email</label>
       <input class="inp" id="lkode" name="kode" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="10" required style="font-family:var(--fm);font-size:22px;letter-spacing:6px;text-align:center">
       <button class="btn btn-ink" id="kbtn">Masuk dengan kode</button></form>` : ''}
-    <p style="margin:14px 0 0">${link('masuk', '← Masuk dengan password')}</p>`);
+    <p style="margin:14px 0 0">${link('masuk', 'Masuk dengan password →')}</p>`);
   return shell(`<form data-form="masuk"><h1>Masuk kelas</h1>
     ${emailIn}${pw('pw1', 'Password', 'current-password')}
     <button class="btn btn-or" id="lbtn">Masuk</button>${note(m)}
@@ -709,7 +709,7 @@ async function enter(session) {
 }
 
 async function logout() {
-  if (REAL && sb) { await sb.auth.signOut(); uid = null; entering = false; loginView = 'masuk'; }
+  if (REAL && sb) { await sb.auth.signOut(); uid = null; entering = false; loginView = 'link'; }
   st = { done: {}, checks: {}, favs: [] }; save();
   if (REAL) booted = true;
   location.hash = '#/masuk'; render();
