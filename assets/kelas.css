@@ -428,8 +428,11 @@ textarea.inp{min-height:84px;resize:vertical}
 }
 /* ---------- Log Update + notifikasi ---------- */
 .nav .beta.nb{background:#E5484D}
-.tab-m>button{position:relative}
-.tab-dot{position:absolute;top:4px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px var(--ink)}
+/* lonceng Log Update di header HP (hanya tampil ≤900px, di sana .top-m tampil) */
+.bell-m{position:relative;color:#fff;padding:6px;display:grid;place-items:center}
+.bell-m svg{width:24px;height:24px}.bell-m.on{color:var(--or2)}
+.bell-m b{position:absolute;top:0;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink)}
+.bell-m:has(b) svg{animation:updRing 2.4s ease-in-out infinite;transform-origin:50% 20%}
 .upd-new{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--or2);border-radius:18px;padding:12px 14px 12px 14px;margin:0 0 18px;box-shadow:0 10px 24px -14px rgba(242,106,33,.6)}
 .upd-new>div{flex:1;min-width:0}.upd-new b{display:block;font-size:15px;line-height:1.3}.upd-new small{color:var(--muted);font-size:13px}
 .upd-bell{flex:none;width:40px;height:40px;border-radius:12px;background:var(--orsoft);color:var(--or);display:grid;place-items:center;animation:updRing 2.4s ease-in-out infinite;transform-origin:50% 20%}
@@ -456,4 +459,5 @@ textarea.inp{min-height:84px;resize:vertical}
   .tl-dot{grid-column:1;grid-row:1;margin-top:4px}.tl-c{grid-column:2;grid-template-columns:1fr;margin-top:8px}
   .upd-m{width:72px}
 }
-@media (prefers-reduced-motion:reduce){.upd-bell,.tl-i.top .tl-dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.upd-bell,.tl-i.top .tl-dot,.bell-m svg{animation:none!important}}
+@media (max-width:900px){.upd-new{display:none}} /* HP: cukup lonceng di header */

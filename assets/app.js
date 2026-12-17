@@ -79,7 +79,7 @@ const NAV = [
 ];
 const TAB = [['beranda', 'Beranda', 'home'], ['kelas', 'Kelas', 'play'], ['racik', 'Racik', 'spark'], ['download', 'Download', 'down']];
 /* ---------- log update: belum dibaca = id > id terakhir yang dibuka (localStorage) ---------- */
-const UPD = () => (X && X.updates) || [];
+const UPD = () => ((X && X.updates) || []).slice(0, 5); // maks 5 terbaru; yang lebih lama otomatis tidak tampil
 const seenUpd = () => { try { return localStorage.getItem('dmc-seen-update') || ''; } catch (e) { return ''; } };
 const unread = () => UPD().filter(u => u.id > seenUpd());
 const markSeen = () => { const top = UPD()[0]; if (top) try { localStorage.setItem('dmc-seen-update', top.id); } catch (e) {} };
@@ -88,7 +88,7 @@ function shell(route, html) {
   const act = route === 'lesson' ? 'kelas' : route;
   return `<div class="shell" id="shell">
   <div class="top-m"><a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
-</div>
+    <a class="bell-m${act === 'update' ? ' on' : ''}" href="#/update" aria-label="Log Update${un ? `, ${un} baru` : ''}">${ic('bell')}${un ? `<b>${un}</b>` : ''}</a></div>
   <aside class="side">
     <a class="brand" href="#/beranda"><img src="assets/img/logo-digify.png" alt=""><span>DIGIFY<small>Motion Course</small></span></a>
     ${NAV.map(([h, items]) => `<h6>${h}</h6><nav class="nav">${items.map(([r, n, i, b]) =>
@@ -98,7 +98,7 @@ function shell(route, html) {
   </aside>
   <div class="scrim" data-act="menu"></div>
   <main class="main">${html}</main>
-  <nav class="tab-m">${TAB.map(([r, n, i]) => `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}<span>${n}</span></a>`).join('')}<button data-act="menu">${ic('menu')}<span>Menu</span>${un ? '<i class="tab-dot" aria-label="ada update baru"></i>' : ''}</button></nav></div>`;
+  <nav class="tab-m">${TAB.map(([r, n, i]) => `<a href="#/${r}" class="${r === act ? 'on' : ''}">${ic(i)}<span>${n}</span></a>`).join('')}<button data-act="menu">${ic('menu')}<span>Menu</span></button></nav></div>`;
 }
 
 /* ---------- halaman ---------- */
