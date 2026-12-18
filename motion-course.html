@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* alamat tanpa .html */if(/\.html$/.test(location.pathname)&&!/^(localhost|127\.)/.test(location.hostname))history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)</script>
-<script src="assets/track.js?v=2612181615"></script>
+<script src="assets/track.js?v=2612181636"></script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Digify Motion Course · Ubah ide jadi video animasi</title>
@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=2612181615">
-<link rel="stylesheet" href="assets/karya.css?v=2612181615">
-<link rel="stylesheet" href="assets/checkout.css?v=2612181615">
+<link rel="stylesheet" href="assets/base.css?v=2612181636">
+<link rel="stylesheet" href="assets/karya.css?v=2612181636">
+<link rel="stylesheet" href="assets/checkout.css?v=2612181636">
 <style>
 body{color:#fff;overflow-x:clip;background:#120904}
 .canvas{position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -64,7 +64,15 @@ section{padding-block:34px;scroll-margin-top:60px}
 @keyframes up{from{transform:translateY(105%)}}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 10px}
 .note{color:#b99a86;font-size:13px;font-weight:600}
-.hero .mon{margin-top:28px;text-align:left}
+/* dinding 130 style: kolom ganjil naik, genap turun */
+.hero{padding-bottom:0}
+.dinding{display:flex;justify-content:center;gap:clamp(8px,.9vw,14px);height:clamp(430px,44vw,680px);margin:30px 0 26px;padding-inline:8px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.dinding .kol{flex:1 1 0;min-width:0;max-width:210px;display:flex;flex-direction:column;align-self:flex-start;will-change:transform;animation:naik var(--d) linear infinite paused}
+.dinding .kol:nth-child(even){animation-direction:reverse}
+.dinding.on .kol{animation-play-state:running}
+.dinding video{display:block;width:100%;aspect-ratio:200/1840}
+@keyframes naik{to{transform:translateY(-50%)}}
 .proof{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
 .proof span{font-family:var(--fm);font-size:11.5px;font-weight:700;color:#cdb3a2;border:1px solid #3a2414;background:#1a0f07;border-radius:999px;padding:6px 11px}
 /* 01 kenalan: alat dicoret */
@@ -201,7 +209,7 @@ footer a{color:#cdb3a2}
 .stick s{color:#8d6f5c;font-size:12px;font-weight:700;margin-left:6px}
 .stick small{display:block;color:#b99a86;font-size:12px;font-weight:600}
 @media (max-width:640px){.menu{display:none}.clap h3,.clap .sub{max-width:56%}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.dinding .kol{animation:none}}
 
 /* animasi kartu fitur */
 .swap .wt{text-align:left}
@@ -330,8 +338,8 @@ p,small,li,blockquote,figcaption{text-wrap:balance}
     <h1><span class="ln"><span>Ubah ide jadi</span></span><span class="ln"><span class="hl">video animasi.</span></span></h1>
     <p class="lead">Cukup ngobrol dengan AI di <span class="nw">Claude Code.</span> Naskah, gambar, gerak, suara, sampai file MP4 dikerjakan otomatis.</p>
     <div class="acts"><a class="btn btn-or" href="#daftar">Daftar sekarang · <span data-price></span></a><a class="btn btn-line" href="#hasil">Lihat hasilnya</a></div>
-    <div class="mon rv"><div class="screen" id="tv"></div><nav class="eps" id="eps" aria-label="Daftar video"></nav></div>
   </div>
+  <div class="dinding" id="dinding" role="img" aria-label="Contoh 130 style animasi yang bergerak"></div>
 
   <!-- 01 MEMPERKENALKAN -->
   <section class="wrap" id="kenalan">
@@ -508,12 +516,12 @@ p,small,li,blockquote,figcaption{text-wrap:balance}
 <div class="stick" id="stick"><div><b data-price></b><s data-coret></s><small>Digify Motion Course · sekali bayar</small></div><a class="btn btn-or btn-sm" href="#daftar">Daftar</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="assets/config.js?v=2612181615"></script>
-<script src="assets/mascot.js?v=2612181615"></script>
-<script src="assets/player.js?v=2612181615"></script>
-<script src="assets/karya.js?v=2612181615"></script>
-<script src="assets/credit.js?v=2612181615"></script>
-<script src="assets/smooth.js?v=2612181615"></script>
+<script src="assets/config.js?v=2612181636"></script>
+<script src="assets/mascot.js?v=2612181636"></script>
+<script src="assets/player.js?v=2612181636"></script>
+<script src="assets/karya.js?v=2612181636"></script>
+<script src="assets/credit.js?v=2612181636"></script>
+<script src="assets/smooth.js?v=2612181636"></script>
 <script>
 // halaman selalu dibuka dari atas (kecuali link menuju bagian tertentu, mis. #daftar)
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -620,6 +628,19 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
-<script src="assets/checkout.js?v=2612181615"></script>
+<script>
+/* Dinding style: N video dari tools/dinding.py (tiap video = 5 style), dimuat & diputar hanya yang sedang terlihat */
+(()=>{const N=26,w=document.getElementById('dinding'),diam=matchMedia('(prefers-reduced-motion: reduce)').matches,dekat=new Set();let tampil=false,kolom=0,io;
+  const putar=v=>{if(tampil&&dekat.has(v)&&!diam){if(!v.src)v.src=v.dataset.v+'.mp4';v.play().catch(()=>{})}else v.pause()};
+  function susun(){const k=innerWidth<600?3:innerWidth<1100?6:9;if(k===kolom)return;kolom=k;io&&io.disconnect();dekat.clear();
+    w.innerHTML=Array.from({length:k},(_,c)=>{const isi=[];for(let i=c;i<N;i+=k)isi.push(`<video muted loop playsinline preload="none" data-v="assets/dinding/${String(i+1).padStart(2,'0')}"></video>`);
+      return `<div class="kol" style="--d:${isi.length*(46+c*7%13)}s">${(isi.join('')).repeat(2)}</div>`}).join('');
+    io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:ya})=>{if(ya){dekat.add(v);v.poster=v.dataset.v+'.jpg';putar(v)}else{dekat.delete(v);if(v.src){v.pause();v.removeAttribute('src');v.load()}}}),{root:w,rootMargin:'160px 0px'});
+    w.querySelectorAll('video').forEach(v=>{v.muted=true;io.observe(v)})}
+  new IntersectionObserver(e=>{tampil=e[0].isIntersecting;w.classList.toggle('on',tampil);if(tampil)susun();dekat.forEach(putar)}).observe(w);
+  addEventListener('resize',()=>{if(tampil)susun()});
+})();
+</script>
+<script src="assets/checkout.js?v=2612181636"></script>
 </body>
 </html>
