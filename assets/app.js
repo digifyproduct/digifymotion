@@ -329,7 +329,7 @@ function pGaya() {
     <button class="pill sty-self ${g.id === 'sendiri' ? 'on' : ''}" data-act="sty" data-v="sendiri">✎ Style sendiri</button></div>
   <div class="search sty-q">${ic('search')}<input class="inp" id="styQ" placeholder="Cari nama atau ciri style, misal: kertas, game, tinta" autocomplete="off"><span class="sty-n" id="styN">${L.length} style</span></div>
   <div class="sgal" id="sGal">${L.map((x, k) => `<button class="sv ${x.id === g.id ? 'on' : ''}" data-act="sty" data-v="${x.id}" data-k="${esc(x.k || '')}" data-n="${esc((x.nama + ' ' + (x.k || '') + ' ' + x.ciri).toLowerCase())}">
-    <video muted loop playsinline preload="none" poster="assets/style/${x.id}.jpg" data-src="assets/style/${x.id}.mp4"></video>
+    <video muted loop playsinline preload="none" data-poster="assets/style/${x.id}.jpg" data-src="assets/style/${x.id}.mp4"></video>
     <span class="no">${String(k + 1).padStart(2, '0')}</span><b>${esc(x.nama)}</b></button>`).join('')}</div>
   <p class="empty" id="styNone" hidden>Belum ada style dengan kata itu.</p>
   <div class="card sprompt" id="sPrompt">${styPanel()}</div>
@@ -343,8 +343,8 @@ function wireStyle() {
   if (styIO) styIO.disconnect();
   styIO = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
-  }), { rootMargin: '120px' });
+    if (e.isIntersecting) { if (!v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; } const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+  }), { rootMargin: '300px' });
   vids.forEach(v => styIO.observe(v));
   styFilter();
 }
