@@ -288,7 +288,7 @@ function pPrompt() {
 
 /* ---------- referensi style ---------- */
 const G = { id: null, rev: 0, k: 'Semua' };
-const KATS = ['3D', 'Game', 'Ilustrasi & Lukis', 'Kartun & Komik', 'Kertas & Kerajinan', 'Explainer & Peta', 'Poster & Desain', 'Nusantara', 'Retro & Digital'];
+const KATS = ['3D', 'Game', 'Ilustrasi & Lukis', 'Kartun & Komik', 'Seni Klasik', 'Kertas & Kerajinan', 'Explainer & Peta', 'Poster & Desain', 'Nusantara', 'Retro & Digital'];
 function styFilter() { // saring galeri per kategori + kata kunci tanpa render ulang (klip tetap jalan)
   const q = (document.getElementById('styQ') || {}).value?.trim().toLowerCase() || ''; let n = 0;
   document.querySelectorAll('#sGal .sv').forEach(b => { const ok = (G.k === 'Semua' || b.dataset.k === G.k) && (!q || b.dataset.n.includes(q)); b.hidden = !ok; if (ok) n++; });
