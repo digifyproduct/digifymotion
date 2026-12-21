@@ -463,6 +463,7 @@ textarea.inp{min-height:84px;resize:vertical}
 .tl-c h3{font-size:19px;line-height:1.3;margin:0 0 8px}.tl-c ul{margin:0 0 14px;padding-left:18px;color:var(--text)}.tl-c li{margin:4px 0}
 .tl-c .acts{display:flex;gap:8px;flex-wrap:wrap}
 .tl-th .thumb{border-radius:12px}
+.tl-th video{width:100%;height:100%;object-fit:cover;display:block}.tl-c.solo{grid-template-columns:1fr} /* update tanpa media: teks selebar kartu */
 @media (max-width:900px){
   .tl::before{left:7px}.tl-i{grid-template-columns:16px 1fr;column-gap:12px}
   .tl-d{grid-column:2;text-align:left;padding:0;display:flex;gap:8px;align-items:center}.tl-tag{margin:0}

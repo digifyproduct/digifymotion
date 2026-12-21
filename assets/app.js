@@ -411,7 +411,7 @@ function pUpdate() {
   return `<div class="upd-head"><div><h1 class="ph1">Log Update</h1><p class="sub">Semua pembaruan kelas, terbaru di atas. Gratis untuk semua member.</p></div><span class="masc upd-m" data-act="mega"></span></div>
   ${list.length ? `<div class="tl">${list.map((u, k) => { const l = u.lesson && byId(u.lesson);
     return `<div class="tl-i${k === 0 ? ' top' : ''}"><div class="tl-d"><b>${esc(u.date)}</b><span class="tl-tag">${esc(u.tag)}</span></div><i class="tl-dot"></i>
-    <div class="card tl-c">${l ? `<a class="tl-th" href="#/lesson/${l.id}">${thumb(l)}</a>` : ''}<div>
+    <div class="card tl-c${u.media || l ? '' : ' solo'}">${u.media ? `<a class="tl-th" href="${esc((u.links || [])[0]?.[1] || '#/update')}"><div class="thumb">${/\.mp4$/.test(u.media) ? `<video muted loop playsinline autoplay preload="metadata" poster="${esc(u.media.replace(/\.mp4$/, '.jpg'))}" src="${esc(u.media)}"></video>` : `<img loading="lazy" src="${esc(u.media)}" alt="">`}</div></a>` : l ? `<a class="tl-th" href="#/lesson/${l.id}">${thumb(l)}</a>` : ''}<div>
       <h3>${esc(u.title)}${k === 0 ? ' <span class="chip chip-ok">Terbaru</span>' : ''}${updNew.includes(u.id) ? ' <span class="chip chip-or">Baru</span>' : ''}</h3>
       <ul>${(u.items || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <div class="acts">${(u.links || []).map(([t, h], j) => `<a class="btn ${j ? 'btn-line' : 'btn-or'} btn-sm" href="${esc(h)}">${esc(t)}</a>`).join('')}</div></div></div></div>`; }).join('')}</div>`
