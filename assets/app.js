@@ -449,7 +449,7 @@ async function unduh(b) {
   location.href = data.signedUrl;
 }
 function pDownload() {
-  const ok = !!S.linkSkillZip, pr = 'pasang skill dari zip ini ke folder skill Claude Code';
+  const ok = !!S.linkSkillZip, pr = 'pasang skill dari zip ini ke folder skill Claude Code. kalau sudah ada versi lama, ganti dengan yang ini';
   return `<h1 class="ph1">Download Skill</h1><p class="sub">Cukup <b>1 zip</b> yang dipasang ke Claude Code.</p>
   <div class="card" style="display:grid;gap:18px">
     <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
@@ -463,6 +463,7 @@ function pDownload() {
     <ol style="background:var(--paper);border-radius:16px;padding:16px 16px 16px 36px;margin:0;line-height:2">
       <li>Unduh zip-nya. <b>Jangan diekstrak.</b></li><li>Buka chat baru di Claude Code, lampirkan zip-nya, lalu kirim prompt di bawah.</li><li>Setelah Claude selesai memasang, tutup lalu buka lagi aplikasi Claude.</li></ol>
     <pre class="pblock">${esc(pr)}</pre><div class="prow" style="margin:0">${copyBtn(pr)}</div>
+    <p style="margin:0;padding:12px 16px;border-radius:14px;background:var(--paper);color:var(--muted);line-height:1.6"><b style="color:var(--ink)">Sudah pasang versi lama?</b> Langkahnya sama, prompt di atas otomatis mengganti versi lama. Pakai AI lain? Pakai prompt di kartu "Pasang di AI yang kamu pakai" dan tambahkan <i>"kalau sudah ada versi lama, ganti dengan yang ini"</i>.</p>
     <a href="#/lesson/2.1" style="color:var(--red);font-weight:800;text-decoration:none">Tonton tutorialnya di lesson 2.1 →</a>
   </div>
   <p style="color:var(--muted);font-size:14px;margin-top:22px">Digify tidak berafiliasi dengan Anthropic maupun ElevenLabs. Claude dan ElevenLabs adalah merek milik pemiliknya masing-masing.</p>`;
