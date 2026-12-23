@@ -12,6 +12,7 @@ window.KARYA = {
   ],
   // Shorts 9:16 → tampil di film strip (bisa digeser). Format: ["link", "Nama style"]
   shorts: [
+    ["https://youtube.com/shorts/QQcZPc4DS9w", "3D Wildlife Style"],
     ["https://youtube.com/shorts/w6uPqYqbSv8", "Watercolour Style"],
     ["https://youtube.com/shorts/HewaQ7GXloI", "Ink Painting Style"],
     ["https://youtube.com/shorts/NVebMedytuY", "Cinematic 3D Style"],
