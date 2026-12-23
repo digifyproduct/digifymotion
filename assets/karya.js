@@ -81,26 +81,24 @@ window.KARYA = {
   const film = $('film');
   if (film && shorts.length) {
     const fr = x => `<button type="button" class="frame" data-yt="${x.id}" aria-label="Putar ${esc(x.style || 'video')}"><div class="im"><img loading="lazy" draggable="false" src="${cover(x.id)}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${x.id}/hqdefault.jpg'" alt=""><span class="play" aria-hidden="true"></span></div><p class="sty">${esc(x.style)}</p></button>`;
-    const one = shorts.map(fr).join('');
-    film.innerHTML = one + one;   // dua kali agar bisa berputar tanpa ujung
+    film.innerHTML = shorts.map(fr).join('');   // sekali saja: user tidak mau video kembar saat digeser
     const box = film.parentElement, sc = document.createElement('div');
     sc.className = 'film-scroll'; box.insertBefore(sc, film); sc.appendChild(film); box.classList.add('manual');
     box.insertAdjacentHTML('beforeend', '<div class="film-slide"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Geser hasil karya"></div>');
     const rng = box.querySelector('.film-slide input');
     let sliding = false;
-    const syncRange = () => { if (sliding) return; const h = half(); if (h > 0) { const v = Math.round((sc.scrollLeft % h) / h * 1000); rng.value = v; rng.style.setProperty('--p', v / 10 + '%'); } };
-    const half = () => film.scrollWidth / 2;
-    let pos = 0, idleUntil = 0, drag = null, moved = false, vis = true;
+    const syncRange = () => { if (sliding) return; const h = ujung(); if (h > 0) { const v = Math.round(sc.scrollLeft / h * 1000); rng.value = v; rng.style.setProperty('--p', v / 10 + '%'); } };
+    const ujung = () => sc.scrollWidth - sc.clientWidth;
+    let pos = 0, arah = 1, idleUntil = 0, drag = null, moved = false, vis = true;
     const hold = (ms = 2500) => { idleUntil = performance.now() + ms; };
-    const wrap = () => { const h = half(); if (h <= 0) return; if (sc.scrollLeft >= h) sc.scrollLeft -= h; else if (sc.scrollLeft <= 0) sc.scrollLeft += h; };
-    sc.addEventListener('scroll', () => { if (performance.now() < idleUntil || drag) { wrap(); pos = sc.scrollLeft; } }, { passive: true });
+    sc.addEventListener('scroll', () => { if (performance.now() < idleUntil || drag) pos = sc.scrollLeft; }, { passive: true });
     ['touchstart', 'wheel'].forEach(ev => sc.addEventListener(ev, () => hold(), { passive: true }));
     sc.addEventListener('pointerdown', e => { hold(); if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: sc.scrollLeft }; moved = false; box.classList.add('dragging'); });
-    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; sc.scrollLeft = drag.s - dx; wrap(); hold(); });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; sc.scrollLeft = drag.s - dx; hold(); });
     addEventListener('pointerup', () => { if (drag) { drag = null; box.classList.remove('dragging'); hold(); } });
     sc.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     // slider: seret tombolnya untuk menggeser karya
-    const fromRange = () => { hold(3000); const h = half(); sc.scrollLeft = rng.value / 1000 * h; pos = sc.scrollLeft; rng.style.setProperty('--p', rng.value / 10 + '%'); };
+    const fromRange = () => { hold(3000); sc.scrollLeft = rng.value / 1000 * ujung(); pos = sc.scrollLeft; rng.style.setProperty('--p', rng.value / 10 + '%'); };
     rng.addEventListener('input', fromRange);
     ['pointerdown', 'touchstart'].forEach(ev => rng.addEventListener(ev, () => { sliding = true; hold(3000); }, { passive: true }));
     ['pointerup', 'touchend', 'change', 'blur'].forEach(ev => rng.addEventListener(ev, () => { sliding = false; hold(2500); }));
@@ -109,7 +107,7 @@ window.KARYA = {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let last = performance.now();
     const tick = now => { const dt = Math.min(64, now - last); last = now;
-      if (!reduce && vis && !drag && now >= idleUntil) { pos += dt * 0.035; if (pos >= half()) pos -= half(); sc.scrollLeft = pos; }
+      if (!reduce && vis && !drag && now >= idleUntil) { pos += arah * dt * 0.035; if (pos >= ujung()) { pos = ujung(); arah = -1; } else if (pos <= 0) { pos = 0; arah = 1; } sc.scrollLeft = pos; }
       requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   }
