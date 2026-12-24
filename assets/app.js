@@ -392,7 +392,7 @@ function demo(d) {
     case 'type': return `<div style="${c}font-family:var(--fm);font-size:21px;color:#fff;white-space:nowrap;overflow:hidden;border-right:3px solid var(--or2);width:0;animation:typew 3.4s steps(14) infinite,caret .7s step-end infinite">halo, kreator!</div>`;
     case 'loop': return box(c + 'width:84px;height:84px;border-radius:50%;border:3px dashed var(--or);animation:spin 5s linear infinite') + box(c + 'width:16px;height:16px;border-radius:50%;background:var(--or2)');
   }
-  return '';
+  return window.KDEMO?.[d] || '';
 }
 function pKamus() {
   const q = K.q.toLowerCase();
