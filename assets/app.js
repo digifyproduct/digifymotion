@@ -79,7 +79,7 @@ const NAV = [
 ];
 const TAB = [['beranda', 'Beranda', 'home'], ['kelas', 'Kelas', 'play'], ['racik', 'Racik', 'spark'], ['download', 'Download', 'down']];
 /* ---------- log update: belum dibaca = id > id terakhir yang dibuka (localStorage) ---------- */
-const UPD = () => ((X && X.updates) || []).slice(0, 5); // maks 5 terbaru; yang lebih lama otomatis tidak tampil
+const UPD = () => ((X && X.updates) || []).slice(0, 10); // maks 10 terbaru; yang lebih lama otomatis tidak tampil
 const seenUpd = () => { try { return localStorage.getItem('dmc-seen-update') || ''; } catch (e) { return ''; } };
 const unread = () => UPD().filter(u => u.id > seenUpd());
 const markSeen = () => { const top = UPD()[0]; if (top) try { localStorage.setItem('dmc-seen-update', top.id); } catch (e) {} };
