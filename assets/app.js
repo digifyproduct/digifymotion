@@ -109,7 +109,7 @@ function pBeranda() {
   const day = Math.floor(Date.now() / 864e5), term = X.kamus[day % X.kamus.length];
   const favN = st.favs.length;
   // 3 style acak untuk kartu Referensi Style (tengah = klip bergerak)
-  const sty = styList().filter(x => !x.yt).sort(() => Math.random() - .5).slice(0, 3);
+  const sty = styList().slice().sort(() => Math.random() - .5).slice(0, 3);
   return `
   <div class="hello"><div><h1 class="ph1">Selamat ${salam}, <span class="nm">${esc(u.name || 'kreator')}!</span></h1>
     <p class="sub">${p === 0 ? 'Mulai dari video pertama, <span class="nw">tonton berurutan ya.</span>' : p === 100 ? 'Semua materi selesai. <span class="nw">Saatnya bikin video sendiri!</span>' : `Kamu sudah ${p}% jalan. <span class="nw">Lanjut sedikit lagi.</span>`}</p></div>
@@ -329,7 +329,7 @@ function pGaya() {
     <button class="pill sty-self ${g.id === 'sendiri' ? 'on' : ''}" data-act="sty" data-v="sendiri">✎ Style sendiri</button></div>
   <div class="search sty-q">${ic('search')}<input class="inp" id="styQ" placeholder="Cari nama atau ciri style, misal: kertas, game, tinta" autocomplete="off"><span class="sty-n" id="styN">${L.length} style</span></div>
   <div class="sgal" id="sGal">${L.map((x, k) => `<button class="sv ${x.id === g.id ? 'on' : ''}" data-act="sty" data-v="${x.id}" data-k="${esc(x.k || '')}" data-n="${esc((x.nama + ' ' + (x.k || '') + ' ' + x.ciri).toLowerCase())}">
-    ${x.yt ? `<span class="syt" data-yt="${esc(x.yt)}" style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(x.yt)}/oardefault.jpg)"></span>` : `<video muted loop playsinline preload="none" data-poster="assets/style/${x.id}.jpg" data-src="assets/style/${x.id}.mp4"></video>`}
+    <video muted loop playsinline preload="none" data-poster="assets/style/${x.id}.jpg" data-src="assets/style/${x.id}.mp4"></video>
     <span class="no">${String(k + 1).padStart(2, '0')}</span><b>${esc(x.nama)}</b></button>`).join('')}</div>
   <p class="empty" id="styNone" hidden>Belum ada style dengan kata itu.</p>
   <div class="card sprompt" id="sPrompt">${styPanel()}</div>
@@ -339,17 +339,10 @@ function pGaya() {
 // klip hanya diputar saat terlihat (hemat baterai untuk 100+ style)
 let styIO = null;
 function wireStyle() {
-  const vids = [...document.querySelectorAll('#sGal video, #sGal .syt')];
+  const vids = [...document.querySelectorAll('#sGal video')];
   if (styIO) styIO.disconnect();
   styIO = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (v.dataset.yt) { // Short milik kreator lain: diputar lewat pemutar resmi YouTube, bukan disalin
-      const id = encodeURIComponent(v.dataset.yt);
-      v.innerHTML = e.isIntersecting ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&enablejsapi=1&playsinline=1&rel=0" title="Contoh dari YouTube" allow="autoplay; encrypted-media" tabindex="-1"></iframe>` : '';
-      const f = v.firstChild; // takarir otomatis YouTube menumpuk nama style: matikan begitu pemutar siap
-      if (f) f.onload = () => [500, 1500, 3000, 6000].forEach(ms => setTimeout(() => f.contentWindow?.postMessage('{"event":"command","func":"unloadModule","args":["captions"]}', 'https://www.youtube-nocookie.com'), ms));
-      return;
-    }
     if (e.isIntersecting) { if (!v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; } const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
   }), { rootMargin: '300px' });
   vids.forEach(v => styIO.observe(v));
