@@ -97,6 +97,6 @@ window.PUB = {
    "title": "produk hidup"
   }
  ],
- "lessonCount": 22,
- "totalSeconds": 2786
+ "lessonCount": 23,
+ "totalSeconds": 2935
 };
