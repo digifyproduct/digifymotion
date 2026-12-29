@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* alamat tanpa .html */if(/\.html$/.test(location.pathname)&&!/^(localhost|127\.)/.test(location.hostname))history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)</script>
-<script src="assets/track.js?v=2612291729"></script>
+<script src="assets/track.js?v=2612292252"></script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Digify Motion Course · Ubah ide jadi video animasi</title>
@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=2612291729">
-<link rel="stylesheet" href="assets/karya.css?v=2612291729">
-<link rel="stylesheet" href="assets/checkout.css?v=2612291729">
+<link rel="stylesheet" href="assets/base.css?v=2612292252">
+<link rel="stylesheet" href="assets/karya.css?v=2612292252">
+<link rel="stylesheet" href="assets/checkout.css?v=2612292252">
 <style>
 body{color:#fff;overflow-x:clip;background:#120904}
 .canvas{position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -516,12 +516,12 @@ p,small,li,blockquote,figcaption{text-wrap:balance}
 <div class="stick" id="stick"><div><b data-price></b><s data-coret></s><small>Digify Motion Course · sekali bayar</small></div><a class="btn btn-or btn-sm" href="#daftar">Daftar</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="assets/config.js?v=2612291729"></script>
-<script src="assets/mascot.js?v=2612291729"></script>
-<script src="assets/player.js?v=2612291729"></script>
-<script src="assets/karya.js?v=2612291729"></script>
-<script src="assets/credit.js?v=2612291729"></script>
-<script src="assets/smooth.js?v=2612291729"></script>
+<script src="assets/config.js?v=2612292252"></script>
+<script src="assets/mascot.js?v=2612292252"></script>
+<script src="assets/player.js?v=2612292252"></script>
+<script src="assets/karya.js?v=2612292252"></script>
+<script src="assets/credit.js?v=2612292252"></script>
+<script src="assets/smooth.js?v=2612292252"></script>
 <script>
 // halaman selalu dibuka dari atas (kecuali link menuju bagian tertentu, mis. #daftar)
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -541,7 +541,7 @@ const styles=[...new Set(shorts.map(x=>x.style).filter(Boolean))];
   new IntersectionObserver(es=>{if(!es[0].isIntersecting||ran)return;ran=true;
     [...box.querySelectorAll('.old span')].forEach((s,i)=>setTimeout(()=>s.classList.add('x'),400+i*380));
     setTimeout(()=>win.classList.add('on'),400+5*380+200);},{threshold:.4}).observe(box);})();
-document.getElementById('trio').innerHTML=shorts.slice(0,3).map((x,i)=>`<div><b style="background-image:url('${cover(x.id)}');animation-delay:${-i*2}s"></b><small>video ${[1,5,12][i]}</small></div>`).join('')+'<span class="scan"></span>';
+document.getElementById('trio').innerHTML=['B1B3b3u5JYY','QQcZPc4DS9w','w6uPqYqbSv8'].map((id,i)=>`<div><b style="background-image:url('${cover(id)}');animation-delay:${-i*2}s"></b><small>video ${[1,5,12][i]}</small></div>`).join('')+'<span class="scan"></span>';
 (()=>{const t=document.getElementById('trio'),cs=[...t.children].filter(e=>e.tagName==='DIV');let k=0,iv=0;
   new IntersectionObserver(e=>{clearInterval(iv);if(e[0].isIntersecting){const step=()=>{cs.forEach((c,j)=>c.classList.toggle('on',j===k%cs.length));if(k%cs.length===0)cs.forEach(c=>c.classList.remove('ok'));cs[k%cs.length].classList.add('ok');k++};step();iv=setInterval(step,1100)}},{threshold:.3}).observe(t);})();
 
@@ -641,6 +641,6 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
   addEventListener('resize',()=>{if(tampil)susun()});
 })();
 </script>
-<script src="assets/checkout.js?v=2612291729"></script>
+<script src="assets/checkout.js?v=2612292252"></script>
 </body>
 </html>

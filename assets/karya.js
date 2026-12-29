@@ -14,6 +14,13 @@ window.KARYA = {
   ],
   // Shorts 9:16 → tampil di film strip (bisa digeser). Format: ["link", "Nama style"]
   shorts: [
+    ["https://youtube.com/shorts/RwFO-rsPvSA", "3D Horror Game Style"],
+    ["https://youtube.com/shorts/w2rIMgaFwe4", "3D Elemental Style"],
+    ["https://youtube.com/shorts/KGzlF5leTRM", "3D Pet Shop Style"],
+    ["https://youtube.com/shorts/jU8W6p398SA", "3D Dragon Style"],
+    ["https://youtube.com/shorts/sZJMMIe6SAU", "3D Dental Style"],
+    ["https://youtube.com/shorts/tUGsMrW_m64", "3D Balinese Style"],
+    ["https://youtube.com/shorts/E3xFUM_zIZA", "3D Japanese Style"],
     ["https://youtube.com/shorts/B1B3b3u5JYY", "3D Samurai Style"],
     ["https://youtube.com/shorts/QQcZPc4DS9w", "3D Wildlife Style"],
     ["https://youtube.com/shorts/w6uPqYqbSv8", "Watercolour Style"],
